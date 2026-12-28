@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create Admin Account — LocalNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-auth-page">
+  <main class="admin-auth-shell">
+    <section class="admin-auth-visual">
+      <img src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=900" alt="">
+      <div class="admin-auth-copy"><a class="admin-brand" href="dashboard.html"><span class="admin-brand-mark"><i data-lucide="home"></i></span><span>Local<span>Nest</span></span></a><h1>Build a better local services marketplace.</h1><p>Create a secure admin account and take control of every booking, payment and provider.</p></div>
+    </section>
+    <section class="admin-auth-content">
+      <h2>Create admin account</h2><p>Set up your LocalNest administrator profile.</p>
+      <form data-admin-auth-form="signup">
+        <div class="admin-auth-error" data-auth-error>Please check your details.</div>
+        <div class="admin-form-grid">
+          <div class="admin-form-field"><label for="firstName">First name</label><div class="admin-input-wrap"><input id="firstName" required placeholder="First name"></div></div>
+          <div class="admin-form-field"><label for="lastName">Last name</label><div class="admin-input-wrap"><input id="lastName" required placeholder="Last name"></div></div>
+          <div class="admin-form-field full"><label for="signupEmail">Work email</label><div class="admin-input-wrap"><input id="signupEmail" type="email" required placeholder="admin@localnest.in"></div></div>
+          <div class="admin-form-field full"><label for="signupPassword">Password</label><div class="admin-input-wrap"><input id="signupPassword" data-password type="password" required minlength="8" placeholder="Minimum 8 characters"><button class="password-toggle" type="button" data-password-toggle="signupPassword" aria-label="Show password"><i data-lucide="eye"></i></button></div></div>
+          <div class="admin-form-field full"><label for="confirmPassword">Confirm password</label><div class="admin-input-wrap"><input id="confirmPassword" data-confirm-password type="password" required minlength="8" placeholder="Re-enter password"><button class="password-toggle" type="button" data-password-toggle="confirmPassword" aria-label="Show password"><i data-lucide="eye"></i></button></div></div>
+        </div>
+        <div class="admin-form-options"><label><input type="checkbox" required>I agree to the terms and privacy policy</label></div>
+        <button class="admin-auth-submit" type="submit">Create account <i data-lucide="arrow-right"></i></button>
+      </form>
+      <div class="admin-auth-switch">Already have an account? <a href="login.html">Sign in</a></div>
+    </section>
+  </main>
+  <div class="admin-toast" id="adminToast"><i data-lucide="circle-check"></i><span id="adminToastMessage">Action completed.</span></div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script><script src="../assets/js/admin.js"></script>
+</body>
+</html>

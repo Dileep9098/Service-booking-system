@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — LocalNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a class="admin-brand" href="dashboard.html"><span class="admin-brand-mark"><i data-lucide="home"></i></span><span>Local<span>Nest</span></span></a>
+      <span class="admin-nav-label">Workspace</span>
+      <nav class="admin-nav">
+        <a class="active" href="dashboard.html" data-admin-nav><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="#" data-admin-nav><i data-lucide="calendar-days"></i>Bookings<span class="nav-count">12</span></a>
+        <a href="#" data-admin-nav><i data-lucide="users"></i>Customers</a>
+        <a href="#" data-admin-nav><i data-lucide="briefcase-business"></i>Providers</a>
+        <a href="#" data-admin-nav><i data-lucide="wrench"></i>Services</a>
+      </nav>
+      <span class="admin-nav-label" style="margin-top:22px">Management</span>
+      <nav class="admin-nav">
+        <a href="#" data-admin-nav><i data-lucide="badge-indian-rupee"></i>Payments</a>
+        <a href="#" data-admin-nav><i data-lucide="message-square-text"></i>Reviews</a>
+        <a href="#" data-admin-nav><i data-lucide="settings"></i>Settings</a>
+      </nav>
+      <div class="admin-sidebar-bottom">
+        <div class="admin-help-card"><span>Need help?</span><strong>Admin support is available</strong><a href="tel:+919876543210"><i data-lucide="headphones"></i>Contact support</a></div>
+      </div>
+    </aside>
+
+    <div class="admin-overlay" id="adminOverlay"></div>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <button class="admin-menu-button" type="button" id="adminMenuButton" aria-label="Open admin menu" aria-controls="adminSidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
+        <form class="admin-search" data-admin-search>
+          <i data-lucide="search"></i>
+          <input type="search" aria-label="Search dashboard" placeholder="Search customers, bookings...">
+        </form>
+        <div class="admin-top-actions">
+          <button class="admin-icon-button" type="button" aria-label="Messages" data-admin-action="search"><i data-lucide="message-circle"></i></button>
+          <button class="admin-icon-button" type="button" aria-label="Notifications" data-admin-action="notifications"><i data-lucide="bell"></i><span class="admin-notification-dot"></span></button>
+          <div class="admin-user"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=85" alt=""><div><strong>Admin User</strong><span>Super Admin</span></div><i data-lucide="chevron-down"></i></div>
+        </div>
+      </header>
+
+      <div class="admin-page-head">
+        <div><span class="admin-kicker">Admin workspace</span><h1>Dashboard overview</h1><p>Monitor bookings, customers, providers and earnings in one place.</p></div>
+        <button class="admin-primary-button" type="button" data-admin-action="new-booking"><i data-lucide="plus"></i>New booking</button>
+      </div>
+
+      <section class="admin-stats" aria-label="Dashboard statistics">
+        <article class="stat-card" style="--card-color:#f97316"><div class="stat-card-head"><span><i data-lucide="calendar-check"></i></span><small>+12%</small></div><h2>1,284</h2><p>Total bookings</p></article>
+        <article class="stat-card" style="--card-color:#2563eb"><div class="stat-card-head"><span><i data-lucide="users"></i></span><small>+8%</small></div><h2>8,459</h2><p>Active customers</p></article>
+        <article class="stat-card" style="--card-color:#16a34a"><div class="stat-card-head"><span><i data-lucide="badge-indian-rupee"></i></span><small>+18%</small></div><h2>₹8.42L</h2><p>Total revenue</p></article>
+        <article class="stat-card" style="--card-color:#7c3aed"><div class="stat-card-head"><span><i data-lucide="briefcase-business"></i></span><small>+5%</small></div><h2>348</h2><p>Verified providers</p></article>
+      </section>
+
+      <section class="admin-grid">
+        <article class="admin-panel chart-panel">
+          <div class="panel-head"><div><h2>Earnings overview</h2><span>Revenue performance</span></div><div class="chart-tabs"><button class="active" type="button" data-chart-period="week">Week</button><button type="button" data-chart-period="month">Month</button><button type="button" data-chart-period="year">Year</button></div></div>
+          <div class="chart-area">
+            <div class="chart-column"><div class="chart-bar" style="--height:38%"></div><span>Mon</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:55%"></div><span>Tue</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:46%"></div><span>Wed</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:72%"></div><span>Thu</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:63%"></div><span>Fri</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:88%"></div><span>Sat</span></div>
+            <div class="chart-column"><div class="chart-bar" style="--height:76%"></div><span>Sun</span></div>
+          </div>
+        </article>
+
+        <article class="admin-panel">
+          <div class="panel-head"><div><h2>Recent activity</h2><span>Live platform updates</span></div><button type="button" data-admin-action="view-all">View all</button></div>
+          <div class="activity-list">
+            <div class="activity-item"><span class="activity-icon"><i data-lucide="calendar-plus"></i></span><div><strong>New deep cleaning booking</strong><span>Priya Sharma • ₹1,499</span></div><time>2m</time></div>
+            <div class="activity-item"><span class="activity-icon"><i data-lucide="user-plus"></i></span><div><strong>New provider joined</strong><span>Arjun Kumar • AC specialist</span></div><time>18m</time></div>
+            <div class="activity-item"><span class="activity-icon"><i data-lucide="circle-check"></i></span><div><strong>Payment received</strong><span>Booking #LN-24018 • ₹536</span></div><time>42m</time></div>
+            <div class="activity-item"><span class="activity-icon"><i data-lucide="star"></i></span><div><strong>New 5-star review</strong><span>Salon at home service</span></div><time>1h</time></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="admin-panel admin-table-panel">
+        <div class="panel-head"><div><h2>Recent bookings</h2><span>Latest customer appointments</span></div><button class="admin-secondary-button" type="button" data-admin-action="export"><i data-lucide="download"></i>Export</button></div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Customer</th><th>Service</th><th>Date & time</th><th>Provider</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><div class="customer-cell"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&q=80" alt=""><div><strong>Priya Sharma</strong><span>priya@example.com</span></div></div></td><td>Deep cleaning</td><td>28 Dec, 10:00 AM</td><td>Rahul Verma</td><td>₹1,499</td><td><span class="admin-status confirmed">Confirmed</span></td><td><button class="admin-table-action" type="button" data-admin-action="row" aria-label="View booking"><i data-lucide="chevron-right"></i></button></td></tr>
+              <tr><td><div class="customer-cell"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=80&q=80" alt=""><div><strong>Rahul Mehta</strong><span>rahul@example.com</span></div></div></td><td>AC repair</td><td>28 Dec, 02:00 PM</td><td>Arjun Kumar</td><td>₹499</td><td><span class="admin-status pending">Pending</span></td><td><button class="admin-table-action" type="button" data-admin-action="row" aria-label="View booking"><i data-lucide="chevron-right"></i></button></td></tr>
+              <tr><td><div class="customer-cell"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt=""><div><strong>Ananya Rao</strong><span>ananya@example.com</span></div></div></td><td>Salon at home</td><td>27 Dec, 11:30 AM</td><td>Neha Singh</td><td>₹699</td><td><span class="admin-status completed">Completed</span></td><td><button class="admin-table-action" type="button" data-admin-action="row" aria-label="View booking"><i data-lucide="chevron-right"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="admin-toast" id="adminToast"><i data-lucide="circle-check"></i><span id="adminToastMessage">Action completed.</span></div>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

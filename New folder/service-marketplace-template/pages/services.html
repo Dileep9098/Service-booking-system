@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All Services — LocalNest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/responsive.css"><link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="services" data-page-title="All Services">
+  <div data-app-header></div>
+  <main class="page-main">
+    <div class="container">
+      <div class="page-hero">
+        <div><span class="page-kicker">Trusted local experts</span><h1>Explore all services</h1><p>Find verified professionals for cleaning, repairs, beauty, painting and more — with clear pricing and convenient booking.</p></div>
+        <a class="page-action" href="booking.html">Book a service <i data-lucide="arrow-right"></i></a>
+      </div>
+      <div class="listing-toolbar">
+        <label class="listing-search"><i data-lucide="search"></i><input type="search" id="serviceSearch" placeholder="Search for a service"></label>
+        <div class="filter-chip-row">
+          <button class="filter-chip active" type="button" data-service-filter="all">All</button>
+          <button class="filter-chip" type="button" data-service-filter="cleaning">Cleaning</button>
+          <button class="filter-chip" type="button" data-service-filter="repair">Repairs</button>
+          <button class="filter-chip" type="button" data-service-filter="beauty">Beauty</button>
+          <button class="filter-chip" type="button" data-service-filter="painting">Painting</button>
+          <button class="filter-chip" type="button" data-service-filter="pest">Pest control</button>
+        </div>
+      </div>
+      <div class="listing-grid">
+        <article class="listing-card" data-service-card data-category="cleaning"><div class="listing-card-image"><img src="https://images.pexels.com/photos/4107120/pexels-photo-4107120.jpeg?auto=compress&cs=tinysrgb&w=700" alt=""><span class="service-badge">Bestseller</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.9 (2.8k)</span><span>45–90 min</span></div><h2>Full home deep cleaning</h2><p>Complete cleaning for every room, kitchen and bathroom.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹1,499</strong></div><a href="service-details.html">View details</a></div></div></article>
+        <article class="listing-card" data-service-card data-category="repair"><div class="listing-card-image"><img src="https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=700&q=85" alt=""><span class="service-badge green">Top rated</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.8 (1.9k)</span><span>60 min</span></div><h2>AC repair & service</h2><p>Diagnosis, foam wash and performance check by experts.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹499</strong></div><a href="service-details.html">View details</a></div></div></article>
+        <article class="listing-card" data-service-card data-category="beauty"><div class="listing-card-image"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=700&q=85" alt=""><span class="service-badge purple">At home</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.9 (3.1k)</span><span>60–120 min</span></div><h2>Salon at home</h2><p>Premium beauty and grooming services in your comfort.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹699</strong></div><a href="service-details.html">View details</a></div></div></article>
+        <article class="listing-card" data-service-card data-category="repair"><div class="listing-card-image"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=700&q=85" alt=""><span class="service-badge">Quick booking</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.8 (1.4k)</span><span>30–60 min</span></div><h2>Electrician services</h2><p>Safe repairs, installations and troubleshooting.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹249</strong></div><a href="service-details.html">View details</a></div></div></article>
+        <article class="listing-card" data-service-card data-category="painting"><div class="listing-card-image"><img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=700&q=85" alt=""><span class="service-badge green">Free estimate</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.7 (990)</span><span>1–3 days</span></div><h2>Interior painting</h2><p>Neat, dust-free painting with premium colours.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹6,999</strong></div><a href="service-details.html">View details</a></div></div></article>
+        <article class="listing-card" data-service-card data-category="pest"><div class="listing-card-image"><img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=700&q=85" alt=""><span class="service-badge purple">Safe treatment</span></div><div class="listing-card-body"><div class="listing-card-meta"><span><i data-lucide="star"></i>4.8 (1.2k)</span><span>90 min</span></div><h2>Pest control</h2><p>Odourless, family-safe protection for your home.</p><div class="listing-card-footer"><div><small>Starts at</small><strong>₹799</strong></div><a href="service-details.html">View details</a></div></div></article>
+      </div>
+      <div class="empty-state"><i data-lucide="search-x"></i><strong>No services found</strong><span>Try another search or category.</span></div>
+    </div>
+  </main>
+  <div data-app-footer></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script><script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script><script src="../assets/js/pages.js"></script>
+</body>
+</html>
