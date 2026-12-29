@@ -4,8 +4,7 @@ import mongoose from "mongoose";
 const rolePermissionSchema = new mongoose.Schema({
   restaurant: {
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Restaurant",
-    required: true
+    ref: "Restaurant"
   },
   role: {
     type: mongoose.Schema.Types.ObjectId,

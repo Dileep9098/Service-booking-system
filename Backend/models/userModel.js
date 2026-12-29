@@ -274,17 +274,13 @@ const userSchema = new mongoose.Schema({
     type: Number,
   },
 
-  savedDeliveryAddresses: {
-    type: [savedDeliveryAddressSchema],
-    default: []
-  },
+  // savedDeliveryAddresses: {
+  //   type: [savedDeliveryAddressSchema],
+  //   default: []
+  // },
 
   // Restaurant Information
-  restaurant: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Restaurant",
-    // required: true
-  },
+ 
 
   createdBy: {
     type: mongoose.Schema.Types.ObjectId,

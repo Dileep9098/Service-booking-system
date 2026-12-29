@@ -62,6 +62,13 @@
 import jwt from "jsonwebtoken";
 
 const sendToken = (user, statusCode, res) => {
+  const safeUser = user.toObject ? user.toObject() : { ...user };
+  delete safeUser.password;
+  delete safeUser.otp;
+  delete safeUser.otpExpires;
+  delete safeUser.resetPasswordToken;
+  delete safeUser.resetPasswordExpire;
+
   const token = jwt.sign(
     { id: user._id },
     process.env.JWT_SECRET,
@@ -87,7 +94,7 @@ const sendToken = (user, statusCode, res) => {
     .cookie("token", token, options)
     .json({
       success: true,
-      user,
+      user: safeUser,
       token,
     });
 };

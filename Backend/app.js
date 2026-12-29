@@ -154,26 +154,16 @@ import rateLimit from "express-rate-limit";
 
 import user from "./routes/userRoute.js"
 // import order from "./routes/orderRoute.js"
-import notification from "./routes/notificationRoute.js"
-import paymentMethod from "./routes/paymentMethodRoute.js"
 import banners from "./routes/bannerRoute.js"
 import { fileURLToPath } from "url";
 import role from "./routes/roleRoutes.js";
 import Permissions from "./routes/permissonRoutes.js"
-import superadminRoutes from "./routes/superadminRoutes.js";
 import category from "./routes/categoryRoute.js";
-import AdminCommmonRoutes from "./routes/adminCommonRoutes.js";
-import menuItemRoutes from "./routes/menuItemRoutes.js";
-import menuManagementCommonRoutes from "./routes/menuManagementCommonRoutes.js";
-import customerMenuRoute from "./routes/customerMenuRoutes.js";
-import OrderRoute from "./routes/orderRoute.js"
-import InventoryRoute from "./routes/inventoryRoutes.js"
-import posRoutes from "./routes/posRoutes.js"
-import expense from "./routes/expenseRoutes.js"
-import couponRoutes from "./routes/SuperAdmin/couponRoutes.js"
-import deliveryBoyRoutes from "./routes/SuperAdmin/deliveryBoyRoutes.js"
-import locationRoutes from "./routes/locationRoutes.js" // Import location routes
-import localPlaceRoutes from "./routes/localPlaceRoutes.js"
+import superadminRoutes from "./routes/superadminRoutes.js";
+
+
+import marketplaceRoutes from "./routes/marketplaceRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -247,25 +237,14 @@ app.get("/", (req, res) => {
 // ✅ API routes
 app.use("/api/v1", user);
 // app.use("/api/v1", order);  
-app.use("/api/v1", notification);
-app.use("/api/v1", paymentMethod);
 app.use("/api/v1", banners);
 app.use("/api/v1", role);
 app.use("/api/v1", Permissions)
-app.use("/api/v1", superadminRoutes)
 app.use("/api/v1", category)
-app.use("/api/v1", AdminCommmonRoutes)
-app.use("/api/v1", menuItemRoutes)
-app.use("/api/v1", menuManagementCommonRoutes)
-app.use("/api/v1", customerMenuRoute)
-app.use("/api/v1", OrderRoute)
-app.use("/api/v1", InventoryRoute)
-app.use("/api/v1/pos", posRoutes)
-app.use("/api/v1", expense)
-app.use("/api/v1", deliveryBoyRoutes)
-app.use("/api/v1", locationRoutes) // Add this line to include location routes
-app.use("/api/v1", localPlaceRoutes)
-app.use("/api/v1", couponRoutes)
+app.use("/api/v1", superadminRoutes)
+
+app.use("/api/v1", marketplaceRoutes)
+app.use("/api/v1", bookingRoutes)
 
 
 // app.get('*', (req, res) => {

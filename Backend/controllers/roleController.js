@@ -66,10 +66,10 @@ export const assignPermissionToRole = async (req, res) => {
   try {
     const { role, isActive, permissions, restaurant } = req.body;
 
-    if (!role || !permissions || !restaurant) {
+    if (!role || !Array.isArray(permissions)) {
       return res.status(400).json({
         success: false,
-        message: "role and permissionId are required"
+        message: "Role and permissions are required"
       });
     }
 
@@ -107,10 +107,13 @@ export const assignPermissionToRole = async (req, res) => {
     // check for existing role permission for the same role
     const existingRolePermission = await RolePermission.findOne({ role: role });
     if (existingRolePermission) {
-
+      existingRolePermission.permissions = permissions;
+      existingRolePermission.isActive = isActive !== false;
+      if (restaurant) existingRolePermission.restaurant = restaurant;
+      await existingRolePermission.save();
       return res.status(200).json({
-        success: false,
-        message: "Permissions Role already exists",
+        success: true,
+        message: "Role permissions updated successfully",
         data: existingRolePermission
       });
     }
@@ -195,13 +198,11 @@ export const removePermissionFromRole = async (req, res) => {
  */
 export const getAllRolePermissions = async (req, res) => {
   try {
-    if (!req.user || !req.user.restaurant) {
-      return res.status(401).json({
-        success: false,
-        message: "User not authenticated or restaurant not found"
-      });
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: "User not authenticated" });
     }
-    const data = await RolePermission.find({ restaurant: req.user.restaurant })
+    const filter = req.user.restaurant ? { restaurant: req.user.restaurant } : {};
+    const data = await RolePermission.find(filter)
       .populate("role", "name restaurant")
       .populate("restaurant", "name")
     res.status(200).json({
@@ -222,10 +223,18 @@ export const getAllRolePermissions = async (req, res) => {
 
 export const updateRolePermission = async (req, res) => {
   try {
-    const { role, permissions, isActive } = req.body;
+    const { role, permissions, isActive, restaurant } = req.body;
+    if (!role || !Array.isArray(permissions)) {
+      return res.status(400).json({ success: false, message: "Role and permissions are required" });
+    }
     const rolePermission = await RolePermission.findByIdAndUpdate(
       req.params.id,
-      { role, permissions, isActive },
+      {
+        role,
+        permissions,
+        isActive: isActive !== false,
+        ...(restaurant ? { restaurant } : {})
+      },
       { new: true }
     );
     if (!rolePermission) {
@@ -241,17 +250,12 @@ export const updateRolePermission = async (req, res) => {
 
 
 export const getSingleRoleAssignPermission = async (req, res) => {
-  console.log("Restaurant ID:", req.user);
   try {
-    if (!req.user || !req.user.restaurant) {
-      return res.status(401).json({
-        success: false,
-        message: "User not authenticated or restaurant not found"
-      });
-    }
-    console.log("User Restaurant ID:", req.user.restaurant);
     const { roleId } = req.query; // Get roleId from query params
-    const filter = { restaurant: req.user.restaurant };
+    const filter = {};
+    if (!req.user) {
+      return res.status(401).json({ success: false, message: "User not authenticated" });
+    }
     if (roleId) {
       filter.role = roleId;
     }

@@ -116,7 +116,7 @@ import {
     deleteRestaurantUser,
     updateRestaurantUserProfile,
     getNearbyRestaurantsCategory
-} from "../controllers/restaurentController.js";
+} from "../controllers/UsermangeController.js";
 
 import auth from "../middleware/auth.js";
 import multer from "multer";
@@ -216,7 +216,7 @@ router.delete("/delete-restaurent/:id", auth, deleteRestaurant);
 // RESTAURANT USERS
 // =============================
 
-router.post("/create-restaurent-admin", auth, createRestaurantUser);
+router.post("/create-restaurent-admin", createRestaurantUser);
 
 router.get("/get-all-admin-restaurent", auth, getRestaurantUsers);
 

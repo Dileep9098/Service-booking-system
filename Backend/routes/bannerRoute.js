@@ -22,7 +22,6 @@ import {
   updateMainBanner,
   deleteMainBanner
 } from "../controllers/bannerController.js";
-import checkPermission from "../middleware/checkPermission.js";
 
 // import { isAuthenticateUser } from "../utils/auth.js";
 

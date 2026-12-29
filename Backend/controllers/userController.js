@@ -17,51 +17,23 @@ import RolePermissionModel from "../models/RolePermissionModel.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// export const register = async (req, res) => {
-//   const { name, email, phone, password, city } = req.body;
-
-//   console.log("Registering user:", name, email, phone, password,city);
-
-//   try {
-//     const existingUser = await User.findOne({ email });
-
-//     if (existingUser) {
-//       return res.status(400).json({
-//         success: false,
-//         message: "Email already registered",
-//       });
-//     }
-
-
-//     const isPasswordHash = await bcrypt.hash(password, 10)
-
-//     const user = await User.create({ name, email, phone, password: isPasswordHash, city });
-
-//     sendToken(user, 200, res)
-
-//     // res.status(201).json({
-//     //   success: true,
-//     //   message: "User registered successfully",
-//     //   data: user,
-//     // });
-//   } catch (error) {
-//     console.error("Registration error:", error);
-//     res.status(500).json({
-//       success: false,
-//       message: "Server error during registration",
-//     });
-//   }
-// };
-
-
 
 
 
 export const register = async (req, res) => {
-  const { username, email, password } = req.body;
+  const { username, name, email, phone, password } = req.body;
+  const displayName = (username || name || "").trim();
 
   try {
-    const existingUser = await User.findOne({ email });
+    if (!displayName || !email || !password) {
+      return res.status(400).json({
+        success: false,
+        message: "Name, email and password are required",
+      });
+    }
+
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
 
     if (existingUser) {
       return res.status(400).json({
@@ -78,7 +50,7 @@ export const register = async (req, res) => {
 
     // Try sending OTP first
     try {
-      await sendOTPEmail(email, subject, message);
+      await sendOTPEmail(normalizedEmail, subject, message);
     } catch (emailError) {
       console.error("Email sending failed:", emailError);
       return res.status(400).json({
@@ -90,12 +62,14 @@ export const register = async (req, res) => {
     // const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await User.create({
-      name: username,
-      email,
+      name: displayName,
+      email: normalizedEmail,
+      phone,
       password,
       otp,
       otpExpires,
       isVerified: false,
+      isEmailVerified: false,
     });
 
     res.status(200).json({
@@ -125,6 +99,7 @@ export const verifyOTP = async (req, res) => {
     }
 
     user.isVerified = true;
+    user.isEmailVerified = true;
     user.otp = null;
     user.otpExpires = null;
     await user.save();
