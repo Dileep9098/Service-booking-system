@@ -14,9 +14,7 @@ export const createRole = async (req, res) => {
 
 export const getRoles = async (req, res) => {
   try {
-    const { restaurantId } = req.query;
-    console.log("Restaurant6 ID hghj:", req.user.restaurant);
-    const filter = { restaurant: req.user.restaurant };
+    const filter = req.user?.restaurant ? { restaurant: req.user.restaurant } : {};
     const roles = await Role.find(filter);
     res.json({ success: true, data: roles });
   } catch (err) {

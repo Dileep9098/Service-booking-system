@@ -1552,3 +1552,368 @@ button {
   width: 16px;
   color: #94a3b8;
 }
+
+/* ================= PREMIUM HOMEPAGE SECTIONS ================= */
+.premium-trust-strip {
+  position: relative;
+  z-index: 3;
+  margin-top: -34px;
+  margin-bottom: 18px;
+}
+
+.premium-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid rgba(226, 232, 240, .9);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .96);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, .08);
+  backdrop-filter: blur(12px);
+}
+
+.premium-trust-grid article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 92px;
+  padding: 18px 20px;
+  border-right: 1px solid #edf2f7;
+}
+
+.premium-trust-grid article:last-child {
+  border-right: 0;
+}
+
+.premium-trust-grid article > span {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  color: var(--orange);
+  background: var(--warm);
+  border: 1px solid #fed7aa;
+  border-radius: 13px;
+}
+
+.premium-trust-grid article > span svg {
+  width: 20px;
+}
+
+.premium-trust-grid article div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.premium-trust-grid strong {
+  color: var(--navy);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.premium-trust-grid small {
+  margin-top: 4px;
+  color: #718096;
+  font-size: 10px;
+}
+
+.neighborhood-section {
+  background: #fff;
+}
+
+.neighborhood-heading {
+  margin-bottom: 28px;
+}
+
+.neighborhood-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 18px;
+}
+
+.neighborhood-card {
+  position: relative;
+  min-height: 330px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0f172a;
+  box-shadow: 0 16px 38px rgba(15, 23, 42, .12);
+}
+
+.neighborhood-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s cubic-bezier(.2, .7, .2, 1);
+}
+
+.neighborhood-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 24%, rgba(15, 23, 42, .82) 100%);
+}
+
+.neighborhood-card:hover img {
+  transform: scale(1.055);
+}
+
+.neighborhood-overlay {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+  color: #fff;
+}
+
+.neighborhood-overlay > span {
+  display: inline-flex;
+  margin-bottom: 8px;
+  color: #fed7aa;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.neighborhood-overlay h3 {
+  max-width: 300px;
+  margin: 0 0 12px;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1.15;
+  letter-spacing: -.04em;
+}
+
+.neighborhood-overlay a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.neighborhood-overlay a svg {
+  width: 14px;
+}
+
+.premium-app-section {
+  padding: 0 0 86px;
+  background: #fff;
+}
+
+.premium-app-card {
+  position: relative;
+  min-height: 390px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(251, 146, 60, .24), transparent 24%),
+    linear-gradient(135deg, #172554 0%, #1e3a8a 58%, #312e81 100%);
+  box-shadow: 0 24px 60px rgba(30, 58, 138, .18);
+}
+
+.premium-app-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .12;
+  background-image: radial-gradient(#fff 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.premium-app-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  padding: 48px 54px;
+  color: #fff;
+}
+
+.premium-app-copy .section-kicker {
+  color: #fdba74;
+}
+
+.premium-app-copy h2 {
+  margin: 8px 0 14px;
+  color: #fff;
+  font-size: 38px;
+  line-height: 1.12;
+  letter-spacing: -.05em;
+}
+
+.premium-app-copy p {
+  max-width: 500px;
+  margin: 0;
+  color: #dbeafe;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.premium-app-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.premium-app-primary,
+.premium-app-secondary {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.premium-app-primary {
+  color: #7c2d12;
+  background: #fff7ed;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .16);
+}
+
+.premium-app-primary svg {
+  width: 16px;
+}
+
+.premium-app-secondary {
+  border: 1px solid rgba(255, 255, 255, .24);
+  color: #fff;
+  background: rgba(255, 255, 255, .08);
+}
+
+.premium-app-visual {
+  position: relative;
+  z-index: 2;
+  height: 390px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 22px 30px 0;
+}
+
+.premium-phone-card {
+  width: 310px;
+  min-height: 350px;
+  padding: 20px;
+  border: 7px solid rgba(255, 255, 255, .92);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  background: #f8fafc;
+  box-shadow: 0 22px 50px rgba(15, 23, 42, .28);
+  transform: rotate(2deg);
+}
+
+.premium-phone-top {
+  display: flex;
+  flex-direction: column;
+  color: #64748b;
+  font-size: 10px;
+}
+
+.premium-phone-top strong {
+  margin-top: 4px;
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.premium-phone-search {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 0 12px;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 10px;
+}
+
+.premium-phone-search svg {
+  width: 15px;
+}
+
+.premium-phone-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.premium-phone-services > span {
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #e8edf4;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+}
+
+.premium-phone-services svg {
+  width: 18px;
+  color: var(--orange);
+}
+
+.premium-phone-services small {
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.premium-phone-booking {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 13px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+}
+
+.premium-phone-booking > span {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--orange);
+  color: #fff;
+}
+
+.premium-phone-booking > span svg {
+  width: 18px;
+}
+
+.premium-phone-booking div {
+  display: flex;
+  flex-direction: column;
+  color: #64748b;
+  font-size: 8px;
+}
+
+.premium-phone-booking strong {
+  margin: 2px 0;
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.premium-phone-booking em {
+  color: #64748b;
+  font-style: normal;
+}

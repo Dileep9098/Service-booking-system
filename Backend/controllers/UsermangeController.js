@@ -838,27 +838,25 @@ export const createRestaurantUser = async (req, res) => {
 
     finalPermissions = [...new Set(finalPermissions)];
 
-    await RolePermission.findOneAndUpdate(
-      {  role: roleDoc._id },
-      { permissions: finalPermissions, isActive: true },
-      { upsert: true, new: true }
-    );
-
     // const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = await User.create({
+    const userData = {
       name,
       email,
       phone,
       password,
       role: roleDoc._id,
+      permissions: finalPermissions,
       status: status || "active",
-      isVerified: !!isVerified,
-      createdBy: req.user._id
-    });
+      isVerified: !!isVerified
+    };
+    if (req.user?._id) {
+      userData.createdBy = req.user._id;
+    }
+
+    const user = await User.create(userData);
 
     const populatedUser = await User.findById(user._id)
-      .populate("restaurant", "name outletCode")
       .populate("role", "name")
       .populate("createdBy", "name email");
 
@@ -877,9 +875,8 @@ export const createRestaurantUser = async (req, res) => {
 
 export const getRestaurantUsers = async (req, res) => {
   try {
-    // Find users that belong to restaurants
-    const users = await User.find({ restaurant: { $exists: true, $ne: null } })
-      .populate("restaurant", "name outletCode")
+    // Super admin role-management users are global and may not belong to a restaurant.
+    const users = await User.find({})
       .populate("role", "name")
       .populate("createdBy", "name email")
       .sort({ createdAt: -1 });
@@ -921,7 +918,7 @@ export const updateRestaurantUser = async (req, res) => {
     const { moduleData, permissions } = req.body || {};
     const {
       name, email, phone, password,
-      restaurantId, role: roleName, status, isVerified
+      role: roleName, status, isVerified
     } = moduleData || {};
 
     const user = await User.findById(req.params.id);
@@ -935,43 +932,18 @@ export const updateRestaurantUser = async (req, res) => {
       if (exists) return res.status(400).json({ success: false, message: "Email already exists" });
     }
 
-    // If restaurantId is provided, validate it
-    if (restaurantId) {
-      const rest = await Restaurent.findById(restaurantId);
-      if (!rest) return res.status(404).json({ success: false, message: "Restaurant not found" });
-    }
-
     let finalRoleId = user.role;
 
     // If roleName is provided, find or create role
     if (roleName) {
       const normalizedRoleName = String(roleName).trim().toLowerCase();
-      const targetRestaurantId = restaurantId || user.restaurant;
 
-      let roleDoc = await Role.findOne({ name: normalizedRoleName, restaurant: targetRestaurantId });
+      let roleDoc = await Role.findOne({ name: normalizedRoleName });
       if (!roleDoc) {
-        roleDoc = await Role.create({ name: normalizedRoleName, restaurant: targetRestaurantId, isActive: true });
+        roleDoc = await Role.create({ name: normalizedRoleName, isActive: true });
       }
       finalRoleId = roleDoc._id;
 
-      // Update permissions if provided
-      if (permissions && Array.isArray(permissions)) {
-        let finalPermissions = [...new Set(permissions)];
-
-        // If admin and no permissions, assign all
-        if (normalizedRoleName === "admin" && finalPermissions.length === 0) {
-          const modules = await Permissions.find({ isActive: true });
-          const allKeys = [];
-          modules.forEach(m => m.submenus?.forEach(s => s.actions?.forEach(a => allKeys.push(a.key))));
-          finalPermissions = allKeys;
-        }
-
-        await RolePermission.findOneAndUpdate(
-          { restaurant: targetRestaurantId, role: roleDoc._id },
-          { permissions: finalPermissions, isActive: true },
-          { upsert: true, new: true }
-        );
-      }
     }
 
     // Prepare update data
@@ -979,13 +951,12 @@ export const updateRestaurantUser = async (req, res) => {
     if (name) updateData.name = name;
     if (email) updateData.email = email;
     if (phone !== undefined) updateData.phone = phone;
-    if (restaurantId) updateData.restaurant = restaurantId;
     if (finalRoleId) updateData.role = finalRoleId;
+    if (Array.isArray(permissions)) updateData.permissions = [...new Set(permissions)];
     if (status) updateData.status = status;
     if (isVerified !== undefined) updateData.isVerified = !!isVerified;
 
     const updatedUser = await User.findByIdAndUpdate(req.params.id, updateData, { new: true })
-      .populate("restaurant", "name outletCode")
       .populate("role", "name")
       .populate("createdBy", "name email");
 
@@ -1029,15 +1000,36 @@ export const updateRestaurantUserProfile = async (req, res) => {
     const { moduleData, permissions } = req.body || {};
     const {
       name, email, phone, password, oldPassword,
-      restaurantId, role: roleName, status, isVerified
+      role: roleName, status, isVerified
     } = moduleData || {};
 
 
     console.log("Module data", moduleData)
 
+    const updateData = {};
+    if (name) updateData.name = name;
+    if (email) updateData.email = email;
+    if (phone !== undefined) updateData.phone = phone;
+    if (status) updateData.status = status;
+    if (isVerified !== undefined) updateData.isVerified = !!isVerified;
+
+    if (password) {
+      updateData.password = password;
+    }
+    if (Array.isArray(permissions)) {
+      updateData.permissions = [...new Set(permissions)];
+    }
+
+    if (roleName) {
+      const normalizedRoleName = String(roleName).trim().toLowerCase();
+      let roleDoc = await Role.findOne({ name: normalizedRoleName });
+      if (!roleDoc) {
+        roleDoc = await Role.create({ name: normalizedRoleName, isActive: true });
+      }
+      updateData.role = roleDoc._id;
+    }
 
     const updatedUser = await User.findByIdAndUpdate(req.params.id, updateData, { new: true })
-      .populate("restaurant", "name outletCode")
       .populate("role", "name")
       .populate("createdBy", "name email");
 

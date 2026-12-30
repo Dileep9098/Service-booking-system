@@ -243,6 +243,7 @@ const userSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "Role"
   },
+  permissions: [{ type: String }],
 
   status: {
     type: String,

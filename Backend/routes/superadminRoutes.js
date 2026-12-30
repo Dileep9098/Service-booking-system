@@ -216,7 +216,7 @@ router.delete("/delete-restaurent/:id", auth, deleteRestaurant);
 // RESTAURANT USERS
 // =============================
 
-router.post("/create-restaurent-admin", createRestaurantUser);
+router.post("/create-restaurent-admin", auth, createRestaurantUser);
 
 router.get("/get-all-admin-restaurent", auth, getRestaurantUsers);
 

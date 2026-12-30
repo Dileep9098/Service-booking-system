@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import { useDispatch, useSelector } from 'react-redux'
 import {
   BadgeIndianRupee,
   BriefcaseBusiness,
@@ -15,15 +16,15 @@ import {
   Users,
   Wrench
 } from 'lucide-react'
-import axiosInstance from '../../../ApiHandler/axiosInstance'
-import Config from '../../../Config/Config'
+import { fetchSidebar } from '../../../Store/feature/sidebar/sidebarSlice'
 
 const workspaceMenu = [
   { to: '/admin-dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/admin/bookings', label: 'Bookings', icon: CalendarDays },
   { to: '/admin/customers', label: 'Customers', icon: Users },
   { to: '/admin/providers', label: 'Providers', icon: BriefcaseBusiness },
-  { to: '/admin/services', label: 'Services', icon: Wrench }
+  { to: '/admin/services', label: 'Services', icon: Wrench },
+  { to: '/admin/banners', label: 'Banners', icon: Settings }
 ]
 
 const managementMenu = [
@@ -65,6 +66,7 @@ const iconMap = {
 }
 
 const routeMap = {
+  banner: '/admin/banners',
   dashboard: '/admin-dashboard',
   bookings: '/admin/bookings',
   booking: '/admin/bookings',
@@ -74,6 +76,7 @@ const routeMap = {
   providers: '/admin/providers',
   service: '/admin/services',
   services: '/admin/services',
+  'services-management': '/admin/services',
   payment: '/admin/payments',
   payments: '/admin/payments',
   review: '/admin/reviews',
@@ -86,64 +89,86 @@ const routeMap = {
   users: '/admin/user-management/users'
 }
 
+function MenuIcon({ icon, fallback: Fallback, size = 18 }) {
+  if (typeof icon === 'string' && icon.trim()) {
+    return <i className={icon} style={{ width: size, fontSize: size - 2, textAlign: 'center' }} aria-hidden="true" />
+  }
+
+  const Icon = Fallback || LayoutDashboard
+  return <Icon size={size} />
+}
+
 export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSidebar }) {
   const [permissionMenu, setPermissionMenu] = useState(null)
   const [openModule, setOpenModule] = useState(null)
+  const dispatch = useDispatch()
+  const sidebarMenu = useSelector((state) => state.sidebar?.list || [])
 
   useEffect(() => {
-    const loadPermissions = async () => {
-      try {
-        let currentUser = null
-        try {
-          currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null')
-        } catch {
-          currentUser = null
-        }
-
-        const roleName = currentUser?.role?.name?.toLowerCase() || ''
-        if (roleName === 'super admin' || currentUser?.role?.isAdmin) {
-          setPermissionMenu(null)
-          return
-        }
-
-        const roleId = currentUser?.role?._id || currentUser?.role
-        if (!roleId) return
-
-        const response = await axiosInstance.get(
-          `${Config.END_POINT_LIST.GET_SINGLE_ROLE_PERMISSION}?roleId=${roleId}`,
-          { withCredentials: true }
-        )
-        const rolePermissions = response.data?.data?.[0]?.permissions ||
-          response.data?.data?.permissions ||
-          []
-        setPermissionMenu(Array.isArray(rolePermissions) ? rolePermissions : [])
-      } catch (error) {
-        console.error('Unable to load sidebar permissions:', error)
-        setPermissionMenu([])
-      }
+    let currentUser = null
+    try {
+      currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null')
+    } catch {
+      currentUser = null
     }
 
-    loadPermissions()
-  }, [])
+    const roleName = String(
+      typeof currentUser?.role === 'string'
+        ? currentUser.role
+        : (currentUser?.role?.name || '')
+    ).toLowerCase()
+    const isSuperAdmin = roleName === 'Super Admin' || roleName === 'superadmin'
+
+    if (isSuperAdmin) {
+      setPermissionMenu(null)
+      return
+    }
+
+    setPermissionMenu([])
+    dispatch(fetchSidebar())
+  }, [dispatch])
+
+  useEffect(() => {
+    let currentUser = null
+    try {
+      currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null')
+    } catch {
+      currentUser = null
+    }
+
+    const roleName = String(
+      typeof currentUser?.role === 'string'
+        ? currentUser.role
+        : (currentUser?.role?.name || '')
+    ).toLowerCase()
+
+    if (roleName === 'super admin' || roleName === 'superadmin') {
+      setPermissionMenu(null)
+      return
+    }
+
+    setPermissionMenu(Array.isArray(sidebarMenu) ? sidebarMenu : [])
+  }, [sidebarMenu])
 
   const hasPermissionMenu = permissionMenu !== null
   const dynamicMenu = hasPermissionMenu
     ? permissionMenu.map((module) => ({
-        id: module._id || module.module,
-        label: module.moduleLabel || module.label || module.module,
-        module: module.module,
-        icon: iconMap[module.module?.toLowerCase()] || LayoutDashboard,
-        submenus: (module.submenus || []).map((submenu) => ({
-          name: submenu.name,
-          label: submenu.label
-        }))
+      id: module._id || module.module,
+      label: module.moduleLabel || module.label || module.module,
+      module: module.module,
+      icon: iconMap[module.module?.toLowerCase()] || LayoutDashboard,
+      iconClass: module.icon,
+      submenus: (module.submenus || []).map((submenu) => ({
+        name: submenu.name,
+        label: submenu.label
       }))
+    }))
     : null
 
   const renderPermissionMenu = (items) => items.map((item) => {
     const Icon = item.icon
     const isModuleOpen = openModule === item.id
-    const parentRoute = routeMap[item.module?.toLowerCase()] || '/admin-dashboard'
+    const parentRoute = routeMap[item.module?.toLowerCase()] 
 
     if (!item.submenus.length) {
       return (
@@ -155,7 +180,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
           data-admin-nav
           onClick={onCloseMobileSidebar}
         >
-          <Icon size={18} />
+          <MenuIcon icon={item.iconClass} fallback={Icon} />
           {item.label}
         </NavLink>
       )
@@ -169,13 +194,13 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
           onClick={() => setOpenModule((current) => current === item.id ? null : item.id)}
           aria-expanded={isModuleOpen}
         >
-          <span><Icon size={18} /> {item.label}</span>
+          <span><i className={`${item.icon || ''}`} />{item.label}</span>
           <ChevronDown size={16} />
         </button>
         {isModuleOpen && (
           <div className="admin-nav-submenu">
             {item.submenus.map((submenu) => {
-              const subRoute = `${parentRoute}/${submenu.name}`
+              const subRoute = `${submenu.name}`
               return (
                 <div key={submenu.name || submenu.label}>
                   <NavLink
@@ -206,7 +231,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
             onClick={() => setOpenModule((current) => current === item.to ? null : item.to)}
             aria-expanded={isOpen}
           >
-            <span><Icon size={18} /> {item.label}</span>
+            <span><MenuIcon icon={item.iconClass} fallback={Icon} /> {item.label}</span>
             <ChevronDown size={16} />
           </button>
           {isOpen && (

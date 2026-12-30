@@ -51,10 +51,8 @@ const sidebarSlice = createSlice({
       })
       .addCase(fetchSidebar.fulfilled, (state, action) => {
         state.loading = false;
-
-        if (Array.isArray(action.payload) && action.payload.length > 0) {
-          state.list = action.payload;
-        }
+        state.error = null;
+        state.list = Array.isArray(action.payload) ? action.payload : [];
       })
       .addCase(fetchSidebar.rejected, (state, action) => {
         state.loading = false;

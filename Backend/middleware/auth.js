@@ -48,14 +48,18 @@ export const auth = async (req, res, next) => {
       return res.status(401).json({ message: "Invalid token user" });
     }
 
-    const rolePermission = await RolePermissionModel.findOne({
-      restaurant: user.restaurant,
-      role: user.role._id,
-      isActive: true
-    });
+    let userPermissions = Array.isArray(user.permissions) ? user.permissions : [];
+
+    if (!Array.isArray(user.permissions) && user.role) {
+      const rolePermission = await RolePermissionModel.findOne({
+        role: user.role._id,
+        isActive: true
+      });
+      userPermissions = rolePermission?.permissions || [];
+    }
 
     req.user = user;
-    req.permissions = rolePermission?.permissions || [];
+    req.permissions = userPermissions;
 
     next();
   } catch (err) {

@@ -1060,3 +1060,158 @@
     grid-column: 1 / -1;
   }
 }
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .premium-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .premium-trust-grid article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .premium-trust-grid article:nth-child(-n+2) {
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .neighborhood-grid {
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .neighborhood-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 280px;
+  }
+
+  .premium-app-card {
+    grid-template-columns: 1fr .78fr;
+  }
+
+  .premium-app-copy {
+    padding: 42px 38px;
+  }
+
+  .premium-app-copy h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 767px) {
+  .premium-trust-strip {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .premium-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 14px;
+  }
+
+  .premium-trust-grid article {
+    min-height: 82px;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .premium-trust-grid article:nth-child(2) {
+    border-right: 0;
+  }
+
+  .premium-trust-grid article:nth-child(-n+2) {
+    border-bottom: 1px solid #edf2f7;
+  }
+
+  .premium-trust-grid article > span {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .premium-trust-grid article > span svg {
+    width: 17px;
+  }
+
+  .premium-trust-grid strong {
+    font-size: 11px;
+  }
+
+  .premium-trust-grid small {
+    font-size: 8px;
+  }
+
+  .neighborhood-section {
+    padding-top: 46px;
+  }
+
+  .neighborhood-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+  }
+
+  .neighborhood-card,
+  .neighborhood-card-large {
+    min-width: 82%;
+    min-height: 260px;
+    scroll-snap-align: start;
+  }
+
+  .neighborhood-overlay {
+    right: 18px;
+    bottom: 18px;
+    left: 18px;
+  }
+
+  .neighborhood-overlay h3 {
+    font-size: 18px;
+  }
+
+  .premium-app-section {
+    padding-bottom: 54px;
+  }
+
+  .premium-app-card {
+    width: calc(100% - 24px);
+    min-height: 520px;
+    grid-template-columns: 1fr;
+    border-radius: 22px;
+  }
+
+  .premium-app-copy {
+    max-width: none;
+    padding: 34px 24px 12px;
+  }
+
+  .premium-app-copy h2 {
+    font-size: 29px;
+  }
+
+  .premium-app-copy p {
+    font-size: 12px;
+  }
+
+  .premium-app-actions {
+    align-items: stretch;
+  }
+
+  .premium-app-primary,
+  .premium-app-secondary {
+    flex: 1;
+  }
+
+  .premium-app-visual {
+    height: 290px;
+    padding: 12px 20px 0;
+  }
+
+  .premium-phone-card {
+    width: 270px;
+    min-height: 290px;
+    padding: 16px;
+  }
+
+  .premium-phone-services > span {
+    min-height: 62px;
+  }
+}

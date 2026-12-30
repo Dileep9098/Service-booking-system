@@ -149,7 +149,6 @@
 
 
 import Permissions from "../models/permissionModel.js";
-import RolePermission from "../models/RolePermissionModel.js";
 
 // import Permissions from "../models/permissionModel.js";
 // import RolePermissionModel from "../models/RolePermissionModel.js";
@@ -220,56 +219,63 @@ import RolePermission from "../models/RolePermissionModel.js";
 
 export const getSidebar = async (req, res) => {
   try {
-    const userRoleId = req.user.role?._id || req.user.role;
-    const restaurantId = req.user.restaurant?._id || req.user.restaurant;
-
-    const mappings = await RolePermission.find({
-      role: userRoleId,
-      restaurant: restaurantId
-    });
-
-    if (!mappings.length) {
-      return res.json({
-        success: true,
-        data: [],
-        message: "No permissions assigned"
-      });
-    }
-    // console.log("Role-Permission Mappings Found:", mappings);
-
-    const allowedActionKeys = new Set();
-    mappings.forEach(m => {
-      m.permissions?.forEach(key => allowedActionKeys.add(key));
-    });
+    const roleName = String(req.user.role?.name || "").trim().toLowerCase();
+    const isSuperAdmin = roleName === "super admin" || roleName === "superadmin";
+    const allowedKeys = new Set(
+      Array.isArray(req.permissions) ? req.permissions.map(String) : []
+    );
 
     const permissionModules = await Permissions.find({ isActive: true });
 
     const sidebar = permissionModules.map(module => {
-      const isModuleAllowed = allowedActionKeys.has(module._id.toString());
-
-      const allowedSubmenus = (module.submenus || [])
-        .map(sub => {
-          const allowedActions = (sub.actions || []).filter(a =>
-            allowedActionKeys.has(a.key)
-          );
-          if (!allowedActions.length) return null;
-
-          return {
+      if (isSuperAdmin) {
+        return {
+          _id: module._id,
+          module: module.module,
+          moduleLabel: module.moduleLabel,
+          icon: module.icon,
+          submenus: (module.submenus || []).map(sub => ({
             name: sub.name,
             label: sub.label
-          };
-        })
-        .filter(Boolean);
+          }))
+        };
+      }
 
-      if (!isModuleAllowed && !allowedSubmenus.length) return null;
+      const isModuleAllowed =
+        allowedKeys.has(module._id.toString()) ||
+        allowedKeys.has(module.module);
 
-      return {
-        _id: module._id,
-        module: module.module,
-        moduleLabel: module.moduleLabel,
-        icon: module.icon,
-        submenus: allowedSubmenus
-      };
+      if (isModuleAllowed) {
+        return {
+          _id: module._id,
+          module: module.module,
+          moduleLabel: module.moduleLabel,
+          icon: module.icon,
+          submenus: (module.submenus || []).map(sub => ({
+            name: sub.name,
+            label: sub.label
+          }))
+        };
+      }
+
+      const allowedSubmenus = (module.submenus || [])
+        .filter(sub => (sub.actions || []).some(action =>
+          allowedKeys.has(action.key)
+        ))
+        .map(sub => ({
+          name: sub.name,
+          label: sub.label
+        }));
+
+      return allowedSubmenus.length
+        ? {
+            _id: module._id,
+            module: module.module,
+            moduleLabel: module.moduleLabel,
+            icon: module.icon,
+            submenus: allowedSubmenus
+          }
+        : null;
     }).filter(Boolean);
 
     return res.json({

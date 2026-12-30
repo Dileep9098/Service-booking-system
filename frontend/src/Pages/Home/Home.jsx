@@ -6,7 +6,7 @@ export default function Home() {
 
             
                 <section className="hero-section">
-                    <div className="container hero-grid">
+                    <div className="container-fluid hero-grid">
                         <div className="hero-copy">
                             <span className="eyebrow">
                                 <i data-lucide="shield-check" /> Trusted by 50,000+ happy homes
@@ -122,6 +122,38 @@ export default function Home() {
                                 <small>Verified professionals • Transparent pricing</small>
                             </div>
                         </div>
+                    </div>
+                </section>
+                <section className="premium-trust-strip" aria-label="LocalNest service benefits">
+                    <div className="container premium-trust-grid">
+                        <article>
+                            <span><i data-lucide="badge-check" /></span>
+                            <div>
+                                <strong>Verified experts</strong>
+                                <small>Identity &amp; skill checked</small>
+                            </div>
+                        </article>
+                        <article>
+                            <span><i data-lucide="calendar-clock" /></span>
+                            <div>
+                                <strong>Flexible scheduling</strong>
+                                <small>Choose your preferred slot</small>
+                            </div>
+                        </article>
+                        <article>
+                            <span><i data-lucide="receipt-indian-rupee" /></span>
+                            <div>
+                                <strong>Transparent pricing</strong>
+                                <small>No hidden charges</small>
+                            </div>
+                        </article>
+                        <article>
+                            <span><i data-lucide="headphones" /></span>
+                            <div>
+                                <strong>Dedicated support</strong>
+                                <small>Here 7 days a week</small>
+                            </div>
+                        </article>
                     </div>
                 </section>
                 <section className="section categories-section" id="categories">
@@ -524,6 +556,54 @@ export default function Home() {
                         </div>
                     </div>
                 </section>
+                <section className="section neighborhood-section">
+                    <div className="container">
+                        <div className="section-heading neighborhood-heading">
+                            <div>
+                                <span className="section-kicker">Explore more</span>
+                                <h2>Services curated for every space</h2>
+                            </div>
+                            <a href="#popular">
+                                Browse all <i data-lucide="arrow-right" />
+                            </a>
+                        </div>
+                        <div className="neighborhood-grid">
+                            <article className="neighborhood-card neighborhood-card-large">
+                                <img
+                                    src="https://images.pexels.com/photos/2724749/pexels-photo-2724749.jpeg?auto=compress&cs=tinysrgb&w=900"
+                                    alt="Modern apartment living room"
+                                />
+                                <div className="neighborhood-overlay">
+                                    <span>Complete home care</span>
+                                    <h3>Everything for your apartment</h3>
+                                    <a href="#popular">Explore apartment services <i data-lucide="arrow-up-right" /></a>
+                                </div>
+                            </article>
+                            <article className="neighborhood-card">
+                                <img
+                                    src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=88"
+                                    alt="Premium villa exterior"
+                                />
+                                <div className="neighborhood-overlay">
+                                    <span>Premium packages</span>
+                                    <h3>Villa &amp; large homes</h3>
+                                    <a href="#popular">View packages <i data-lucide="arrow-up-right" /></a>
+                                </div>
+                            </article>
+                            <article className="neighborhood-card">
+                                <img
+                                    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=88"
+                                    alt="Modern office workspace"
+                                />
+                                <div className="neighborhood-overlay">
+                                    <span>For workplaces</span>
+                                    <h3>Office &amp; commercial</h3>
+                                    <a href="#popular">Get a quote <i data-lucide="arrow-up-right" /></a>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
                 <section className="section how-section" id="how-it-works">
                     <div className="container">
                         <div className="center-heading">
@@ -694,6 +774,51 @@ export default function Home() {
                                     </div>
                                 </div>
                             </article>
+                        </div>
+                    </div>
+                </section>
+                <section className="premium-app-section">
+                    <div className="container premium-app-card">
+                        <div className="premium-app-copy">
+                            <span className="section-kicker">One tap closer</span>
+                            <h2>Your trusted services, always within reach</h2>
+                            <p>
+                                Save addresses, track every booking, manage rebookings and receive
+                                instant updates from one beautifully simple dashboard.
+                            </p>
+                            <div className="premium-app-actions">
+                                <a href="#popular" className="premium-app-primary">
+                                    Explore services <i data-lucide="arrow-right" />
+                                </a>
+                                <a href="#how-it-works" className="premium-app-secondary">
+                                    See how it works
+                                </a>
+                            </div>
+                        </div>
+                        <div className="premium-app-visual">
+                            <div className="premium-phone-card">
+                                <div className="premium-phone-top">
+                                    <span>Good morning</span>
+                                    <strong>What can we help with?</strong>
+                                </div>
+                                <div className="premium-phone-search">
+                                    <i data-lucide="search" />
+                                    <span>Search services</span>
+                                </div>
+                                <div className="premium-phone-services">
+                                    <span><i data-lucide="sparkles" /><small>Cleaning</small></span>
+                                    <span><i data-lucide="wrench" /><small>Repair</small></span>
+                                    <span><i data-lucide="paintbrush" /><small>Painting</small></span>
+                                </div>
+                                <div className="premium-phone-booking">
+                                    <span><i data-lucide="calendar-check" /></span>
+                                    <div>
+                                        <small>Next booking</small>
+                                        <strong>Deep cleaning</strong>
+                                        <em>Tomorrow · 10:30 AM</em>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </section>
