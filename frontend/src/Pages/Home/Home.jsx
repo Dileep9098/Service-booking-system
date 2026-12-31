@@ -6,10 +6,10 @@ export default function Home() {
 
             
                 <section className="hero-section">
-                    <div className="container-fluid hero-grid">
+                    <div className="container hero-grid">
                         <div className="hero-copy">
                             <span className="eyebrow">
-                                <i data-lucide="shield-check" /> Trusted by 50,000+ happy homes
+                                <i data-lucide="shield-check" /> Trusted by 100+ happy homes
                             </span>
                             <div className="mobile-hero-heading">
                                 <span>
@@ -950,68 +950,7 @@ export default function Home() {
                     <span>Profile</span>
                 </a>
             </nav>
-            <div
-                className="modal fade"
-                id="locationModal"
-                tabIndex={-1}
-                aria-labelledby="locationModalLabel"
-                aria-hidden="true"
-            >
-                <div className="modal-dialog modal-dialog-centered">
-                    <div className="modal-content location-modal">
-                        <div className="modal-header">
-                            <div>
-                                <span className="modal-kicker">Your location</span>
-                                <h2 className="modal-title" id="locationModalLabel">
-                                    Where do you need service?
-                                </h2>
-                            </div>
-                            <button
-                                type="button"
-                                className="btn-close"
-                                data-bs-dismiss="modal"
-                                aria-label="Close"
-                            />
-                        </div>
-                        <div className="modal-body">
-                            <div className="current-location">
-                                <i data-lucide="navigation" />
-                                <div>
-                                    <strong>Use current location</strong>
-                                    <span>Allow location access for accurate availability</span>
-                                </div>
-                                <i data-lucide="chevron-right" />
-                            </div>
-                            <label className="location-search">
-                                <i data-lucide="search" />
-                                <input
-                                    type="search"
-                                    placeholder="Search city or area"
-                                    id="locationSearch"
-                                />
-                            </label>
-                            <p>Popular cities</p>
-                            <div className="location-list">
-                                <button type="button" data-location="Mumbai, Maharashtra">
-                                    Mumbai <span>Maharashtra</span>
-                                </button>
-                                <button type="button" data-location="Delhi, NCR">
-                                    Delhi <span>NCR</span>
-                                </button>
-                                <button type="button" data-location="Bengaluru, Karnataka">
-                                    Bengaluru <span>Karnataka</span>
-                                </button>
-                                <button type="button" data-location="Pune, Maharashtra">
-                                    Pune <span>Maharashtra</span>
-                                </button>
-                                <button type="button" data-location="Hyderabad, Telangana">
-                                    Hyderabad <span>Telangana</span>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            
 
             <div className="toast-container position-fixed bottom-0 end-0 p-3">
                 <div

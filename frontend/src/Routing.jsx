@@ -15,10 +15,11 @@ import BookingsPage from './Pages/Admin/Bookings/BookingsPage'
 import ProvidersPage from './Pages/Admin/Providers/ProvidersPage'
 import ServicesPage from './Pages/Admin/Services/ServicesPage'
 import BannersPage from './Pages/Admin/Banners/BannersPage'
+import LocationModal from './Componants/Loyout/LocationModal'
 
 
 export default function Routing() {
-  
+
 
 
   return (
@@ -26,13 +27,11 @@ export default function Routing() {
       <BrowserRouter>
         <Routes>
           {/* <Route path="/" element={<LandingPage />} /> */}
-          <Route path="/login" element={<Login/>} />
-          <Route path="/sign-up" element={<SignUp/>} />
-          <Route path="/"element={ <Loyout />} >
+          <Route path="/login" element={<Login />} />
+          <Route path="/sign-up" element={<SignUp />} />
+          <Route path="/" element={<Loyout />} >
+              <Route path="/" element={<Home />} />
             
-         
-            <Route path="/" element={<Home />} />
-
           </Route>
 
           <Route
@@ -49,20 +48,22 @@ export default function Routing() {
             <Route path="user-management/permissions" element={<PermissionManage />} />
             <Route path="*" element={<Dashboard />} />
           </Route>
+
           <Route
             path="/"
             element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}
           >
             <Route path="admin-dashboard" element={<Dashboard />} />
           </Route>
-         
+
           {/* <Route path="/customer-cart" element={<CustomerCart />} /> */}
 
         </Routes>
+
       </BrowserRouter>
-    
-      
-  
+
+
+
 
       {/* <Toaster position='top-center' richColors /> */}
 

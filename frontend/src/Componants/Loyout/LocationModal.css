@@ -1,0 +1,301 @@
+
+.location-dialog {
+    max-width: 520px;
+    padding: 12px;
+}
+
+.location-modal {
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.15);
+}
+
+.location-header {
+    padding: 26px 26px 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.location-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.location-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #fff1e9;
+    color: #fc6011;
+}
+
+.location-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.modal-kicker {
+    display: block;
+    color: #fc6011;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 5px;
+}
+
+.location-modal .modal-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #222;
+    line-height: 1.35;
+}
+
+.location-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin: 6px 0 0;
+    line-height: 1.5;
+}
+
+.location-body {
+    padding: 24px 26px 26px;
+}
+
+.location-field {
+    margin-bottom: 22px;
+}
+
+.location-field .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 9px;
+}
+
+.required-star {
+    color: #fc6011;
+    margin-left: 3px;
+}
+
+.location-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 14px;
+    min-height: 52px;
+    border: 1px solid #e7e7e7;
+    border-radius: 11px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.location-input-wrapper:focus-within {
+    border-color: #fc6011;
+    box-shadow: 0 0 0 3px rgba(252, 96, 17, 0.09);
+}
+
+.location-input-wrapper > svg {
+    width: 19px;
+    height: 19px;
+    color: #999;
+    flex-shrink: 0;
+}
+
+.location-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 14px;
+    padding: 14px 0;
+}
+
+.location-input::placeholder {
+    color: #aaa;
+}
+
+.popular-cities {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.popular-label {
+    font-size: 12px;
+    color: #999;
+}
+
+.city-chip {
+    padding: 6px 11px;
+    border: 1px solid #eaeaea;
+    border-radius: 20px;
+    background: #fff;
+    color: #666;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.city-chip:hover,
+.city-chip.active {
+    background: #fff1e9;
+    color: #fc6011;
+    border-color: #fc6011;
+}
+
+.address-field {
+    margin-bottom: 17px;
+}
+
+.address-wrapper {
+    align-items: flex-start;
+}
+
+.address-wrapper > svg {
+    margin-top: 15px;
+}
+
+.address-wrapper textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.address-hint {
+    display: block;
+    color: #999;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 7px;
+}
+
+.location-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #fff0f0;
+    color: #dc3545;
+    font-size: 12px;
+}
+
+.location-error svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.location-confirm-btn {
+    width: 100%;
+    min-height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    border-radius: 11px;
+    background: #fc6011;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.location-confirm-btn:hover:not(:disabled) {
+    background: #e95408;
+    transform: translateY(-1px);
+}
+
+.location-confirm-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.location-confirm-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.location-footer-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    color: #999;
+    font-size: 11px;
+    margin: 15px 0 0;
+}
+
+.location-footer-note svg {
+    width: 14px;
+    height: 14px;
+    color: #00a66c;
+}
+
+@media (max-width: 576px) {
+    .location-dialog {
+        margin: 12px;
+    }
+
+    .location-header {
+        padding: 22px 18px 17px;
+    }
+
+    .location-body {
+        padding: 20px 18px;
+    }
+
+    .location-modal .modal-title {
+        font-size: 19px;
+    }
+
+    .location-icon {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+
+.location-header {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.location-close-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e9e9e9;
+    border-radius: 50%;
+    background: #f8f8f8;
+    color: #555;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.location-close-btn:hover {
+    background: #fff0e9;
+    color: #fc6011;
+    border-color: #fc6011;
+}
+
+.location-close-btn i {
+    width: 18px;
+    height: 18px;
+}

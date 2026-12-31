@@ -165,6 +165,10 @@ import superadminRoutes from "./routes/superadminRoutes.js";
 import marketplaceRoutes from "./routes/marketplaceRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 
+import cityRoutes from "./routes/city.routes.js";
+
+
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 dotenv.config();
@@ -246,6 +250,7 @@ app.use("/api/v1", superadminRoutes)
 app.use("/api/v1", marketplaceRoutes)
 app.use("/api/v1", bookingRoutes)
 
+app.use("/api/v1/visit-cities", cityRoutes);
 
 // app.get('*', (req, res) => {
 //   res.sendFile(path.resolve(__dirname, "bulk-message", "dist", "index.html"));

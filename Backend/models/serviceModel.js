@@ -10,7 +10,6 @@ const serviceSchema = new mongoose.Schema(
     pricingModel: {
       type: String,
       enum: ["FIXED", "INSPECTION_FEE", "HOURLY", "QUOTATION_BASED"],
-      required: true
     },
     initialEstimatePaise: { type: Number, min: 0 },
     inspectionFeePaise: { type: Number, min: 0 },
