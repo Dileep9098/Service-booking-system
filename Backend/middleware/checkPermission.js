@@ -1,5 +1,7 @@
 
 
+import { isSuperAdmin } from "../utils/roles.js";
+
 // function checkPermission(permission) {
 //   return function (req, res, next) {
 
@@ -45,11 +47,8 @@ function checkPermission(permission) {
       return res.status(401).json({ message: "Unauthorized" });
     }
 
-    const roleName = req.user.role.name?.toLowerCase();
-    console.log("kya huaa bhai ", req.user)
-    console.log("kya huaa permissions ", req.permissions)
-    // 🔥 ADMIN = ALL ACCESS
-    if (roleName === "super admin" || req.user.role.isAdmin === true) {
+    // Super Admin bypasses every route-level permission check.
+    if (req.isSuperAdmin || isSuperAdmin(req.user.role)) {
       return next();
     }
 
@@ -57,10 +56,10 @@ function checkPermission(permission) {
       ? req.permissions
       : [];
 
-    console.log("kya huaa permissions sdfd", userPermissions)
-
-
-    if (!userPermissions.includes(permission)) {
+    if (
+      !userPermissions.includes("*") &&
+      !userPermissions.includes(permission)
+    ) {
       return res.status(403).json({ message: "Permission denied" });
     }
 

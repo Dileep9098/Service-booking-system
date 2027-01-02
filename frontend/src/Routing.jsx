@@ -16,6 +16,9 @@ import ProvidersPage from './Pages/Admin/Providers/ProvidersPage'
 import ServicesPage from './Pages/Admin/Services/ServicesPage'
 import BannersPage from './Pages/Admin/Banners/BannersPage'
 import LocationModal from './Componants/Loyout/LocationModal'
+import BookingTracking from './Pages/Home/BookingTracking'
+import ProviderDashboard from './Pages/Provider/ProviderDashboard'
+import ProviderRegister from './Pages/Provider/ProviderRegister'
 
 
 export default function Routing() {
@@ -29,8 +32,11 @@ export default function Routing() {
           {/* <Route path="/" element={<LandingPage />} /> */}
           <Route path="/login" element={<Login />} />
           <Route path="/sign-up" element={<SignUp />} />
+          <Route path="/provider/register" element={<ProviderRegister />} />
+          <Route path="/provider/dashboard" element={<ProtectedRoute><ProviderDashboard /></ProtectedRoute>} />
           <Route path="/" element={<Loyout />} >
               <Route path="/" element={<Home />} />
+              <Route path="track-booking" element={<BookingTracking />} />
             
           </Route>
 

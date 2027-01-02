@@ -2,8 +2,11 @@ import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import axiosInstance from '../../ApiHandler/axiosInstance'
 import Config from '../../Config/Config'
+import LanguageSelector from '../../Componants/LanguageSelector'
+import { useTranslation } from 'react-i18next'
 
 export default function Login() {
+    const { t } = useTranslation()
     const navigate = useNavigate()
     const [form, setForm] = useState({ email: '', password: '' })
     const [error, setError] = useState('')
@@ -34,7 +37,12 @@ export default function Login() {
                 localStorage.setItem('currentUser', JSON.stringify(response.data.user))
             }
 
-            navigate('/admin-dashboard')
+            const roleName = typeof response.data?.user?.role === 'string'
+              ? response.data.user.role
+              : (response.data?.user?.role?.name || '')
+            navigate(String(roleName).toLowerCase().replace(/[_-]/g, ' ').includes('provider')
+              ? '/provider/dashboard'
+              : '/admin-dashboard')
         } catch (requestError) {
             setError(
                 requestError.response?.data?.message ||
@@ -55,24 +63,24 @@ export default function Login() {
                             alt=""
                         />
                         <div className="admin-auth-copy">
+                            <div style={{ position: "absolute", top: 18, right: 18 }}><LanguageSelector compact /></div>
                             <a className="admin-brand" href="dashboard.html">
                                 <span className="admin-brand-mark">
                                     <i data-lucide="home" />
                                 </span>
                                 <span>
-                                    Local<span>Nest</span>
+                                    Damoh <span>Home Services</span>
                                 </span>
                             </a>
-                            <h1>Manage your marketplace with confidence.</h1>
+                            <h1>{t("auth.manageMarketplace")}</h1>
                             <p>
-                                Track bookings, customers, providers and revenue from one secure admin
-                                workspace.
+                                {t("auth.manageText")}
                             </p>
                         </div>
                     </section>
                     <section className="admin-auth-content">
-                        <h2>Welcome back</h2>
-                        <p>Sign in to access your LocalNest admin dashboard.</p>
+                        <h2>{t("auth.welcome")}</h2>
+                        <p>{t("auth.signInText")}</p>
                         <form data-admin-auth-form="login" onSubmit={handleSubmit}>
                             <div
                                 className="admin-auth-error"
@@ -81,9 +89,10 @@ export default function Login() {
                             >
                                 {error}
                             </div>
+                            <LanguageSelector />
                             <div className="admin-form-grid">
                                 <div className="admin-form-field full">
-                                    <label htmlFor="loginEmail">Email address</label>
+                                    <label htmlFor="loginEmail">{t("provider.email")}</label>
                                     <div className="admin-input-wrap">
                                         <input
                                             id="loginEmail"
@@ -97,7 +106,7 @@ export default function Login() {
                                     </div>
                                 </div>
                                 <div className="admin-form-field full">
-                                    <label htmlFor="loginPassword">Password</label>
+                                    <label htmlFor="loginPassword">{t("provider.password")}</label>
                                     <div className="admin-input-wrap">
                                         <input
                                             id="loginPassword"
@@ -123,16 +132,19 @@ export default function Login() {
                             <div className="admin-form-options">
                                 <label>
                                     <input type="checkbox" />
-                                    Remember me
+                                    {t("auth.remember")}
                                 </label>
-                                <a href="#">Forgot password?</a>
+                                <a href="#">{t("auth.forgot")}</a>
                             </div>
                             <button className="admin-auth-submit" type="submit" disabled={loading}>
-                                {loading ? 'Signing in...' : 'Sign in to dashboard'} <i data-lucide="arrow-right" />
+                                {loading ? t("auth.signingIn") : t("auth.signIn")} <i data-lucide="arrow-right" />
                             </button>
                         </form>
                         <div className="admin-auth-switch">
-                            New to LocalNest? <Link to="/sign-up">Create an admin account</Link>
+                            {t("auth.needAccess")} <Link to="/">{t("auth.returnWebsite")}</Link>
+                        </div>
+                        <div className="admin-auth-switch">
+                            {t("auth.providerPartner")} <Link to="/provider/register">{t("provider.register")}</Link>
                         </div>
                     </section>
                 </main>

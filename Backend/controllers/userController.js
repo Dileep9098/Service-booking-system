@@ -704,6 +704,23 @@ export const updatePassword =
 
 
 
+export const updatePreferredLanguage = async (req, res) => {
+  try {
+    const language = req.body.preferredLanguage;
+    if (!["hi", "en"].includes(language)) {
+      return res.status(400).json({ success: false, message: "Preferred language must be hi or en" });
+    }
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { preferredLanguage: language },
+      { new: true, runValidators: true }
+    ).select("-password");
+    res.status(200).json({ success: true, message: "Language preference saved", data: user });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+};
+
 export const getUserDetails = async (req, res, next) => {
   const user = await User.findById(req.user.id).populate("restaurant").populate("role");
 

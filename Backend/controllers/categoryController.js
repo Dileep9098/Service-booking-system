@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { v2 as cloudinary } from "cloudinary";
+import { isSuperAdmin } from "../utils/roles.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,8 +11,11 @@ const __dirname = path.dirname(__filename);
 // Create Category
 export const createCategory = async (req, res) => {
     try {
-        if (!req.user || !req.user.restaurant) {
+        if (!req.user) {
             return res.status(401).json({ success: false, message: "Unauthorized" });
+        }
+        if (!req.user.restaurant && !isSuperAdmin(req.user.role)) {
+            return res.status(403).json({ success: false, message: "Restaurant context required" });
         }
 
         const { name, description, isVeg, isNonVeg, isActive, sortOrder, slug } = req.body;
@@ -35,7 +39,7 @@ export const createCategory = async (req, res) => {
             isNonVeg,
             isActive,
             sortOrder,
-            restaurant: req.user.restaurant,
+            restaurant: req.user.restaurant || undefined,
             createdBy: req.user._id,
             slug,
             image: imageUrl
@@ -56,31 +60,29 @@ export const createCategory = async (req, res) => {
                 message: "Category name already exists for this restaurant"
             });
         }
+        console.error("Create category failed:", error);
+        return res.status(500).json({ success: false, message: "Unable to create category" });
     }
 };
 
 // Get All Categories for user's restaurant
 export const getAllCategories = async (req, res) => {
     try {
-        if (!req.user || !req.user.restaurant) {
+        if (!req.user) {
             return res.status(401).json({ success: false, message: "Unauthorized" });
         }
-
-        const categories = await Category.find({ restaurant: req.user.restaurant }).sort({ sortOrder: 1 });
+        const filter = isSuperAdmin(req.user.role)
+            ? {}
+            : { restaurant: req.user.restaurant };
+        const categories = await Category.find(filter).sort({ sortOrder: 1 });
 
         res.status(200).json({
             success: true,
             data: categories
         });
     } catch (error) {
-        if (error.code === 11000) {
-            return res.status(400).json({
-                success: false,
-                message: "Category name already exists for this restaurant"
-            });
-        }
-
-
+        console.error("Get categories failed:", error);
+        return res.status(500).json({ success: false, message: "Unable to fetch categories" });
     }
 };
 export const getAllMainCategories = async (req, res) => {
@@ -204,16 +206,16 @@ export const getSingleCategory = async (req, res) => {
 
 export const updateCategory = async (req, res) => {
     try {
-        if (!req.user || !req.user.restaurant) {
+        if (!req.user) {
             return res.status(401).json({ success: false, message: "Unauthorized" });
         }
 
         const { name, description, isVeg, isNonVeg, isActive, sortOrder, slug } = req.body;
 
-        const category = await Category.findOne({
-            _id: req.params.id,
-            restaurant: req.user.restaurant
-        });
+        const filter = isSuperAdmin(req.user.role)
+            ? { _id: req.params.id }
+            : { _id: req.params.id, restaurant: req.user.restaurant };
+        const category = await Category.findOne(filter);
 
         if (!category) {
             return res.status(404).json({ success: false, message: "Category not found" });
@@ -287,14 +289,13 @@ export const updateCategory = async (req, res) => {
 
 export const deleteCategory = async (req, res) => {
     try {
-        if (!req.user || !req.user.restaurant) {
+        if (!req.user) {
             return res.status(401).json({ success: false, message: "Unauthorized" });
         }
-
-        const category = await Category.findOne({
-            _id: req.params.id,
-            restaurant: req.user.restaurant
-        });
+        const filter = isSuperAdmin(req.user.role)
+            ? { _id: req.params.id }
+            : { _id: req.params.id, restaurant: req.user.restaurant };
+        const category = await Category.findOne(filter);
 
         if (!category) {
             return res.status(404).json({ success: false, message: "Category not found" });

@@ -215,6 +215,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     trim: true
   },
+  preferredLanguage: {
+    type: String,
+    enum: ["hi", "en"],
+    default: "en"
+  },
 
   city: {
     type: String,

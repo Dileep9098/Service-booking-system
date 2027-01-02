@@ -1,5 +1,7 @@
 import React, { useState } from 'react'
 import { Bell, ChevronDown, Menu, MessageCircle, Search } from 'lucide-react'
+import LanguageSelector from '../../LanguageSelector'
+import { useTranslation } from 'react-i18next'
 
 function readCurrentUser() {
   try {
@@ -10,6 +12,7 @@ function readCurrentUser() {
 }
 
 export default function TopBar({ onOpenMenu }) {
+  const { t } = useTranslation()
   const [query, setQuery] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
   const user = readCurrentUser()
@@ -43,11 +46,12 @@ export default function TopBar({ onOpenMenu }) {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           aria-label="Search dashboard"
-          placeholder="Search customers, bookings..."
+          placeholder={t("admin.searchDashboard")}
         />
       </form>
 
       <div className="admin-top-actions">
+        <LanguageSelector compact />
         <button className="admin-icon-button" type="button" aria-label="Messages">
           <MessageCircle size={19} />
         </button>

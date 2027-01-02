@@ -6,10 +6,38 @@ const bookingAssignmentSchema = new mongoose.Schema(
     provider: { type: mongoose.Schema.Types.ObjectId, ref: "ProviderProfile", required: true, index: true },
     status: {
       type: String,
-      enum: ["SUGGESTED", "ASSIGNED", "ACCEPTED", "REJECTED", "REASSIGNED", "CANCELLED"],
+      enum: ["SUGGESTED", "ASSIGNED", "ACCEPTED", "REJECTED", "NO_RESPONSE", "REASSIGNED", "CANCELLED"],
       default: "ASSIGNED",
       index: true
     },
+    communicationChannel: {
+      type: String,
+      enum: ["PHONE", "WHATSAPP", "APP"],
+      default: "APP",
+      index: true
+    },
+    sentAt: { type: Date, default: Date.now },
+    respondedAt: Date,
+    response: {
+      type: String,
+      enum: ["ACCEPTED", "REJECTED", "NO_RESPONSE"]
+    },
+    responseRecordedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+    responseSource: {
+      type: String,
+      enum: ["PROVIDER_APP", "ADMIN_RECORDED", "WHATSAPP_WEBHOOK"]
+    },
+    rejectionReason: { type: String, trim: true, maxlength: 1000 },
+    adminNotes: { type: String, trim: true, maxlength: 2000 },
+    history: [{
+      status: String,
+      response: String,
+      channel: String,
+      source: String,
+      notes: String,
+      performedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
+      createdAt: { type: Date, default: Date.now }
+    }],
     assignedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     assignedAt: { type: Date, default: Date.now },
     providerRespondedAt: Date,

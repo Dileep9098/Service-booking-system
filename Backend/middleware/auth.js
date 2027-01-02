@@ -33,6 +33,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/userModel.js";
 import RolePermissionModel from "../models/RolePermissionModel.js";
+import { isSuperAdmin } from "../utils/roles.js";
 
 export const auth = async (req, res, next) => {
   try {
@@ -48,9 +49,12 @@ export const auth = async (req, res, next) => {
       return res.status(401).json({ message: "Invalid token user" });
     }
 
-    let userPermissions = Array.isArray(user.permissions) ? user.permissions : [];
+    const superAdmin = isSuperAdmin(user.role);
+    let userPermissions = superAdmin
+      ? ["*"]
+      : (Array.isArray(user.permissions) ? user.permissions : []);
 
-    if (!Array.isArray(user.permissions) && user.role) {
+    if (!superAdmin && !Array.isArray(user.permissions) && user.role) {
       const rolePermission = await RolePermissionModel.findOne({
         role: user.role._id,
         isActive: true
@@ -60,6 +64,7 @@ export const auth = async (req, res, next) => {
 
     req.user = user;
     req.permissions = userPermissions;
+    req.isSuperAdmin = superAdmin;
 
     next();
   } catch (err) {

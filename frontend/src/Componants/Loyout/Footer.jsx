@@ -1,6 +1,8 @@
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 
 export default function Footer() {
+  const { t } = useTranslation()
   return (
     <>
         
@@ -12,10 +14,10 @@ export default function Footer() {
                                 <i data-lucide="home" />
                             </span>
                             <span>
-                                Local<span>Nest</span>
+                                Damoh <span>Home Services</span>
                             </span>
                         </a>
-                        <p>Trusted local professionals for all your home service needs.</p>
+                        <p>{t("home.heroDescription")}</p>
                         <div className="social-links">
                             <a href="#" aria-label="Instagram">
                                 <i data-lucide="instagram" />
@@ -29,28 +31,28 @@ export default function Footer() {
                         </div>
                     </div>
                     <div>
-                        <h3>Company</h3>
-                        <a href="#">About us</a>
-                        <a href="#">Careers</a>
-                        <a href="#">Partner with us</a>
-                        <a href="#">Blog</a>
+                        <h3>{t("footer.company")}</h3>
+                        <a href="#">{t("footer.about")}</a>
+                        <a href="#">{t("footer.careers")}</a>
+                        <a href="#">{t("footer.partner")}</a>
+                        <a href="#">{t("footer.blog")}</a>
                     </div>
                     <div>
-                        <h3>For customers</h3>
-                        <a href="#categories">Book a service</a>
-                        <a href="#how-it-works">How it works</a>
-                        <a href="#faq">Help centre</a>
-                        <a href="#">My bookings</a>
+                        <h3>{t("footer.customers")}</h3>
+                        <a href="#categories">{t("footer.bookService")}</a>
+                        <a href="#how-it-works">{t("nav.howItWorks")}</a>
+                        <a href="#faq">{t("footer.help")}</a>
+                        <a href="/track-booking">{t("nav.track")}</a>
                     </div>
                     <div>
-                        <h3>Popular services</h3>
-                        <a href="#">Home cleaning</a>
-                        <a href="#">AC repair</a>
-                        <a href="#">Salon at home</a>
-                        <a href="#">Electrician</a>
+                        <h3>{t("home.popular")}</h3>
+                        <a href="#categories">{t("categories.Home Cleaning")}</a>
+                        <a href="#categories">{t("categories.AC / Appliance")}</a>
+                        <a href="#categories">{t("categories.Plumber")}</a>
+                        <a href="#categories">{t("categories.Electrician")}</a>
                     </div>
                     <div className="footer-contact">
-                        <h3>Contact us</h3>
+                        <h3>{t("footer.contact")}</h3>
                         <a href="tel:+919876543210">
                             <i data-lucide="phone" /> +91 98765 43210
                         </a>
@@ -58,15 +60,15 @@ export default function Footer() {
                             <i data-lucide="mail" /> hello@localnest.in
                         </a>
                         <span>
-                            <i data-lucide="clock-3" /> 7 days, 8 AM – 10 PM
+                            <i data-lucide="clock-3" /> {t("footer.hours")}
                         </span>
                     </div>
                 </div>
                 <div className="container footer-bottom">
-                    <span>© 2026 LocalNest. All rights reserved.</span>
+                    <span>© 2027 Damoh Home Services. All rights reserved.</span>
                     <div>
-                        <a href="#">Privacy</a>
-                        <a href="#">Terms</a>
+                        <a href="#">{t("footer.privacy")}</a>
+                        <a href="#">{t("footer.terms")}</a>
                     </div>
                 </div>
             </footer>

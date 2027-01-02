@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import TopBar from '../../../Componants/Admin/Loyout/TopBar'
 import SideBar from '../../../Componants/Admin/Loyout/SideBar'
@@ -6,6 +6,11 @@ import Footer from '../../../Componants/Admin/Loyout/Footer'
 
 export default function Loyout() {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false)
+
+  useEffect(() => {
+    document.body.classList.toggle('admin-sidebar-open', mobileSidebarOpen)
+    return () => document.body.classList.remove('admin-sidebar-open')
+  }, [mobileSidebarOpen])
 
   return (
     <div className="admin-body">

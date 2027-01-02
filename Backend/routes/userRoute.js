@@ -60,6 +60,7 @@ import {
   deleteCustomerDeliveryAddress,
   setDefaultCustomerDeliveryAddress,
   verifyOTP,
+  updatePreferredLanguage,
 } from "../controllers/userController.js";
 
 import { fileURLToPath } from "url";
@@ -84,6 +85,7 @@ router.route("/forgote-password").post(forgotPassword);
 router.route("/reset-password/:token").post(resetPassword);
 router.route("/update-password").post(auth, updatePassword);
 router.route("/logout").get(auth, logout); 
+router.put("/language-preference", auth, updatePreferredLanguage);
 router.route("/me").get( getUserDetails);
 router.route("/admin/create-user").post(auth, createAdminUser);
 

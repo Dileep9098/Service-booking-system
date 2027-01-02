@@ -16,22 +16,22 @@ const INITIAL_FORM = {
   advancePercentage: 20,
   isActive: true
 };
+
+const formatPaise = (paise) =>
+  paise ? `₹${(Number(paise) / 100).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : "-";
+
+const getServicePrice = (service) => {
+  if (service.pricingModel === "INSPECTION_FEE") return formatPaise(service.inspectionFeePaise);
+  if (service.pricingModel === "HOURLY") return `${formatPaise(service.hourlyRatePaise)} / hour`;
+  if (service.pricingModel === "QUOTATION_BASED") return "Quotation";
+  return formatPaise(service.initialEstimatePaise);
+};
 const CATEGORY_SUGGESTIONS = [
   "Home Cleaning",
   "Electrician",
-  "Plumbing",
-  "Appliance Repair",
-  "AC Repair & Service",
-  "Carpentry",
-  "Painting",
-  "Pest Control",
-  "RO & Water Purifier",
-  "Beauty & Salon",
-  "Laundry",
-  "Packers & Movers",
-  "Vehicle Repair",
-  "Computer & IT Repair",
-  "CCTV & Security",
+  "Plumber",
+  "AC / Appliance Repair",
+  "Carpenter",
 ];
 
 const SERVICE_SUGGESTIONS = {
@@ -90,6 +90,30 @@ const SERVICE_SUGGESTIONS = {
     "Bed Assembly",
     "Wardrobe Repair",
     "Furniture Installation",
+  ],
+  "carpenter": [
+    "Door Repair",
+    "Bed Assembly",
+    "Furniture Repair",
+    "Door Lock Installation",
+    "Wardrobe Repair",
+    "Furniture Installation",
+  ],
+  "plumber": [
+    "Tap Repair",
+    "Water Leakage Repair",
+    "Pipe Installation",
+    "Bathroom Plumbing",
+    "Flush Repair",
+    "Bathroom Fitting",
+  ],
+  "ac / appliance repair": [
+    "AC General Service",
+    "AC Repair",
+    "AC Gas Refilling",
+    "AC Installation",
+    "Cooler Repair",
+    "Fridge Repair",
   ],
 
   "painting": [
@@ -172,6 +196,10 @@ export default function ServicesPage() {
   const [categoryFilter, setCategoryFilter] = useState("");
   const [form, setForm] = useState(INITIAL_FORM);
   const [formError, setFormError] = useState("");
+  const [editingService, setEditingService] = useState(null);
+  const [categoryName, setCategoryName] = useState("");
+  const [categoryLoading, setCategoryLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
@@ -227,24 +255,118 @@ export default function ServicesPage() {
   const createService = async (event) => {
     event.preventDefault();
     setFormError("");
+    if (!form.category) {
+      setFormError("Please select or create a category.");
+      return;
+    }
+    if (!form.name.trim()) {
+      setFormError("Please enter a service name.");
+      return;
+    }
+    setSubmitting(true);
     try {
-      await axiosInstance.post(
-        Config.END_POINT_LIST.CREATE_SERVICE,
-        {
-          ...form,
-          initialEstimatePaise: form.initialEstimatePaise ? Number(form.initialEstimatePaise) : undefined,
-          inspectionFeePaise: form.inspectionFeePaise ? Number(form.inspectionFeePaise) : undefined,
-          hourlyRatePaise: form.hourlyRatePaise ? Number(form.hourlyRatePaise) : undefined,
-          advancePercentage: Number(form.advancePercentage)
-        },
-        { withCredentials: true }
-      );
+      const payload = {
+        ...form,
+        name: form.name.trim(),
+        description: form.description.trim(),
+        initialEstimatePaise: form.initialEstimatePaise ? Math.round(Number(form.initialEstimatePaise) * 100) : undefined,
+        inspectionFeePaise: form.inspectionFeePaise ? Math.round(Number(form.inspectionFeePaise) * 100) : undefined,
+        hourlyRatePaise: form.hourlyRatePaise ? Math.round(Number(form.hourlyRatePaise) * 100) : undefined,
+        advancePercentage: Number(form.advancePercentage)
+      };
+      if (form.pricingModel !== "FIXED") payload.initialEstimatePaise = undefined;
+      if (form.pricingModel !== "INSPECTION_FEE") payload.inspectionFeePaise = undefined;
+      if (form.pricingModel !== "HOURLY") payload.hourlyRatePaise = undefined;
+      if (editingService) {
+        await axiosInstance.put(
+          `${Config.END_POINT_LIST.CREATE_SERVICE}/${editingService._id}`,
+          payload,
+          { withCredentials: true }
+        );
+      } else {
+        await axiosInstance.post(
+          Config.END_POINT_LIST.CREATE_SERVICE,
+          payload,
+          { withCredentials: true }
+        );
+      }
       setForm(INITIAL_FORM);
+      setEditingService(null);
       setShowForm(false);
       await loadData();
     } catch (error) {
       console.error("Unable to create service:", error);
       setFormError(error.response?.data?.message || "Unable to create service. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const openEdit = (service) => {
+    setEditingService(service);
+    setForm({
+      name: service.name || "",
+      description: service.description || "",
+      category: service.category?._id || "",
+      image: service.image || "",
+      pricingModel: service.pricingModel || "FIXED",
+      initialEstimatePaise: service.initialEstimatePaise ? (service.initialEstimatePaise / 100).toString() : "",
+      inspectionFeePaise: service.inspectionFeePaise ? (service.inspectionFeePaise / 100).toString() : "",
+      hourlyRatePaise: service.hourlyRatePaise ? (service.hourlyRatePaise / 100).toString() : "",
+      advancePercentage: service.advancePercentage ?? 20,
+      isActive: service.isActive !== false
+    });
+    setFormError("");
+    setShowForm(true);
+  };
+
+  const toggleStatus = async (service) => {
+    try {
+      await axiosInstance.patch(
+        `${Config.END_POINT_LIST.UPDATE_SERVICE_STATUS}/${service._id}/status`,
+        { isActive: !service.isActive },
+        { withCredentials: true }
+      );
+      await loadData();
+    } catch (error) {
+      setFormError(error.response?.data?.message || "Unable to change service status.");
+    }
+  };
+
+  const deleteService = async (service) => {
+    if (!window.confirm(`Delete "${service.name}"? This may affect existing provider or booking records.`)) return;
+    try {
+      await axiosInstance.delete(
+        `${Config.END_POINT_LIST.CREATE_SERVICE}/${service._id}`,
+        { withCredentials: true }
+      );
+      await loadData();
+    } catch (error) {
+      setFormError(error.response?.data?.message || "Unable to delete service.");
+    }
+  };
+
+  const createCategory = async () => {
+    const name = categoryName.trim();
+    if (!name) return;
+    setCategoryLoading(true);
+    setFormError("");
+    try {
+      const response = await axiosInstance.post(
+        Config.END_POINT_LIST.CREATE_CATEGORY,
+        { name, isActive: true },
+        { withCredentials: true }
+      );
+      const category = response.data?.data;
+      if (category?._id) {
+        setCategories((current) => [...current, category].sort((a, b) => a.name.localeCompare(b.name)));
+        setForm((current) => ({ ...current, category: category._id }));
+      }
+      setCategoryName("");
+    } catch (error) {
+      setFormError(error.response?.data?.message || "Unable to create category.");
+    } finally {
+      setCategoryLoading(false);
     }
   };
 
@@ -256,7 +378,12 @@ export default function ServicesPage() {
           <h1>Services</h1>
           <p>Manage marketplace services, pricing and active status.</p>
         </div>
-        <button type="button" className="operations-primary" onClick={() => setShowForm(true)}>
+        <button type="button" className="operations-primary" onClick={() => {
+          setEditingService(null);
+          setForm(INITIAL_FORM);
+          setFormError("");
+          setShowForm(true);
+        }}>
           + Add service
         </button>
       </header>
@@ -270,14 +397,22 @@ export default function ServicesPage() {
 
       <OperationsModal
         open={showForm}
-        title="Add new service"
-        subtitle="Create a marketplace service and choose its pricing model."
-        onClose={() => setShowForm(false)}
+        title={editingService ? "Edit service" : "Add new service"}
+        subtitle="Create or update a marketplace service and choose its pricing model."
+        onClose={() => {
+          setShowForm(false);
+          setEditingService(null);
+        }}
         size="large"
         footer={
           <>
-            <button type="button" className="operations-secondary" onClick={() => setShowForm(false)}>Cancel</button>
-            <button type="submit" form="create-service-form" className="operations-primary">Create service</button>
+            <button type="button" className="operations-secondary" onClick={() => {
+              setShowForm(false);
+              setEditingService(null);
+            }}>Cancel</button>
+            <button type="submit" form="create-service-form" className="operations-primary" disabled={submitting}>
+              {submitting ? "Saving..." : editingService ? "Save changes" : "Create service"}
+            </button>
           </>
         }
       >
@@ -287,134 +422,112 @@ export default function ServicesPage() {
               {formError}
             </div>
           )}
-          <div className="operations-grid">
-            <div className="operations-field">
-              <label>Category</label>
-
-              <select
-                className="operations-select"
-                name="category"
-                value={form.category}
-                onChange={updateForm}
-                required
-              >
-                <option value="">{categories.length === 0 ? "No categories available" : "Select category"}</option>
-
-                {categories.map(category => (
-                  <option key={category._id} value={category._id}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
-
-              <div className="suggestion-box">
-                <small>Category ideas</small>
-
-                <div className="suggestion-chips">
-                  {CATEGORY_SUGGESTIONS.map(item => {
-                    const matchedCategory = categories.find(
-                      category =>
-                        category.name?.toLowerCase() === item.toLowerCase()
-                    );
-
-                    return matchedCategory ? (
-                      <button
-                        key={item}
-                        type="button"
-                        className={`suggestion-chip available ${form.category === matchedCategory._id ? "active" : ""}`}
-                        title="Select this category"
-                        onClick={() =>
-                          setForm(current => ({
-                            ...current,
-                            category: matchedCategory._id
-                          }))
-                        }
-                      >
-                        {item} ✓
-                      </button>
-                    ) : (
-                      <span
-                        key={item}
-                        className="suggestion-chip"
-                        title="Add this category from Category Management"
-                      >
-                        {item}
-                      </span>
-                    );
-                  })}
+          <div className="operations-grid service-form-grid">
+            <section className="service-form-section">
+              <div className="service-form-section-head">
+                <span>01</span>
+                <div><h3>Service details</h3><p>Choose a category and enter the customer-facing name.</p></div>
+              </div>
+              <div className="operations-field">
+                <label>Category <span className="required-mark">*</span></label>
+                <select className="operations-select" name="category" value={form.category} onChange={updateForm} required>
+                  <option value="">{categories.length === 0 ? "No categories available" : "Select category"}</option>
+                  {categories.map((category) => (
+                    <option key={category._id} value={category._id}>{category.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="category-create-row">
+                <small>Category not available?</small>
+                <div className="category-create-controls">
+                  <input className="operations-input" value={categoryName} onChange={(event) => setCategoryName(event.target.value)} placeholder="Create category, e.g. Painter" />
+                  <button type="button" className="operations-secondary" onClick={createCategory} disabled={categoryLoading || !categoryName.trim()}>
+                    {categoryLoading ? "Creating..." : "Create"}
+                  </button>
                 </div>
               </div>
-            </div>
-            <div className="operations-field">
-              <label>Service name</label>
+              <div className="operations-field">
+                <label>Service name <span className="required-mark">*</span></label>
+                <input className="operations-input" name="name" value={form.name} onChange={updateForm} required placeholder="Enter the service name" />
+                {serviceSuggestions.length > 0 && (
+                  <div className="suggestion-box">
+                    <small>Suggested names</small>
+                    <div className="suggestion-chips">
+                      {serviceSuggestions.map((item) => (
+                        <button key={item} type="button" className="suggestion-chip" onClick={() => setForm((current) => ({ ...current, name: item }))}>+ {item}</button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
 
-              <input
-                className="operations-input"
-                name="name"
-                value={form.name}
-                onChange={updateForm}
-                required
-                placeholder="Enter service name"
-              />
-
-              {serviceSuggestions.length > 0 && (
-                <div className="suggestion-box">
-                  <small>Suggested services</small>
-
-                  <div className="suggestion-chips">
-                    {serviceSuggestions.map(item => (
-                      <button
-                        key={item}
-                        type="button"
-                        className="suggestion-chip"
-                        onClick={() =>
-                          setForm(current => ({
-                            ...current,
-                            name: item
-                          }))
-                        }
-                      >
-                        + {item}
-                      </button>
-                    ))}
+            <section className="service-form-section">
+              <div className="service-form-section-head">
+                <span>02</span>
+                <div><h3>Pricing</h3><p>Choose how this service is priced.</p></div>
+              </div>
+              <div className="operations-field">
+                <label>Pricing model <span className="required-mark">*</span></label>
+                <select className="operations-select" name="pricingModel" value={form.pricingModel} onChange={updateForm}>
+                  <option value="FIXED">Fixed price</option>
+                  <option value="INSPECTION_FEE">Inspection fee</option>
+                  <option value="HOURLY">Hourly rate</option>
+                  <option value="QUOTATION_BASED">Quotation based</option>
+                </select>
+              </div>
+              {form.pricingModel === "FIXED" && (
+                <div className="service-price-grid">
+                  <div className="operations-field">
+                    <label>Fixed estimate (₹)</label>
+                    <input className="operations-input" name="initialEstimatePaise" type="number" min="0" step="0.01" value={form.initialEstimatePaise} onChange={updateForm} placeholder="0.00" />
+                  </div>
+                  <div className="operations-field">
+                    <label>Advance (%)</label>
+                    <input className="operations-input" name="advancePercentage" type="number" min="0" max="100" value={form.advancePercentage} onChange={updateForm} />
                   </div>
                 </div>
               )}
-            </div>
-            <div className="operations-field">
-              <label>Pricing model</label>
-              <select className="operations-select" name="pricingModel" value={form.pricingModel} onChange={updateForm}>
-                <option value="FIXED">Fixed</option>
-                <option value="INSPECTION_FEE">Inspection fee</option>
-                <option value="HOURLY">Hourly</option>
-                <option value="QUOTATION_BASED">Quotation based</option>
-              </select>
-            </div>
-            <div className="operations-field">
-              <label>Initial estimate (paise)</label>
-              <input className="operations-input" name="initialEstimatePaise" type="number" min="0" value={form.initialEstimatePaise} onChange={updateForm} />
-            </div>
-            <div className="operations-field">
-              <label>Inspection fee (paise)</label>
-              <input className="operations-input" name="inspectionFeePaise" type="number" min="0" value={form.inspectionFeePaise} onChange={updateForm} />
-            </div>
-            <div className="operations-field">
-              <label>Hourly rate (paise)</label>
-              <input className="operations-input" name="hourlyRatePaise" type="number" min="0" value={form.hourlyRatePaise} onChange={updateForm} />
-            </div>
-            <div className="operations-field full">
-              <label>Image URL</label>
-              <input className="operations-input" name="image" value={form.image} onChange={updateForm} placeholder="https://..." />
-            </div>
-            <div className="operations-field full">
-              <label>Description</label>
-              <textarea className="operations-textarea" name="description" value={form.description} onChange={updateForm} placeholder="Describe this service" />
-            </div>
-            <div className="operations-field full operations-actions">
-              <label style={{ display: "flex", alignItems: "center", gap: 8, margin: 0 }}>
-                <input type="checkbox" name="isActive" checked={form.isActive} onChange={updateForm} /> Active
-              </label>
-            </div>
+              {form.pricingModel === "INSPECTION_FEE" && (
+                <div className="operations-field">
+                  <label>Inspection fee (₹)</label>
+                  <input className="operations-input" name="inspectionFeePaise" type="number" min="0" step="0.01" value={form.inspectionFeePaise} onChange={updateForm} placeholder="0.00" />
+                </div>
+              )}
+              {form.pricingModel === "HOURLY" && (
+                <div className="operations-field">
+                  <label>Hourly rate (₹)</label>
+                  <input className="operations-input" name="hourlyRatePaise" type="number" min="0" step="0.01" value={form.hourlyRatePaise} onChange={updateForm} placeholder="0.00" />
+                </div>
+              )}
+              {form.pricingModel === "QUOTATION_BASED" && (
+                <div className="pricing-info-note">The provider or Admin will prepare and send a separate quotation for approval.</div>
+              )}
+            </section>
+
+            <section className="service-form-section service-form-section-full">
+              <div className="service-form-section-head">
+                <span>03</span>
+                <div><h3>Content & visibility</h3><p>Add optional image and description.</p></div>
+              </div>
+              <div className="service-content-grid">
+                <div className="operations-field">
+                  <label>Service image URL</label>
+                  <input className="operations-input" name="image" value={form.image} onChange={updateForm} placeholder="https://..." />
+                  {form.image && (
+                    <img className="service-image-preview" src={form.image} alt="Service preview" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+                  )}
+                </div>
+                <div className="operations-field">
+                  <label>Description</label>
+                  <textarea className="operations-textarea" name="description" value={form.description} onChange={updateForm} placeholder="Describe what is included in this service" />
+                  <label className="service-active-toggle">
+                    <input type="checkbox" name="isActive" checked={form.isActive} onChange={updateForm} />
+                    <span>Active and visible</span>
+                  </label>
+                </div>
+              </div>
+            </section>
           </div>
         </form>
       </OperationsModal>
@@ -448,13 +561,14 @@ export default function ServicesPage() {
                 <th>Pricing</th>
                 <th>Estimate</th>
                 <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan="5"><div className="operations-empty">Loading services...</div></td></tr>
+                <tr><td colSpan="6"><div className="operations-empty">Loading services...</div></td></tr>
               ) : filtered.length === 0 ? (
-                <tr><td colSpan="5"><div className="operations-empty">No services found.</div></td></tr>
+                <tr><td colSpan="6"><div className="operations-empty">No services found.</div></td></tr>
               ) : filtered.map(service => (
                 <tr key={service._id}>
                   <td>
@@ -463,8 +577,15 @@ export default function ServicesPage() {
                   </td>
                   <td>{service.category?.name || "-"}</td>
                   <td>{service.pricingModel?.replaceAll("_", " ")}</td>
-                  <td>{service.initialEstimatePaise ? `₹${(service.initialEstimatePaise / 100).toFixed(2)}` : "-"}</td>
+                  <td>{getServicePrice(service)}</td>
                   <td><span className={`operations-status ${service.isActive ? "active" : "inactive"}`}>{service.isActive ? "Active" : "Inactive"}</span></td>
+                  <td>
+                    <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                      <button type="button" className="operations-icon-button" onClick={() => openEdit(service)}>Edit</button>
+                      <button type="button" className="operations-icon-button" onClick={() => toggleStatus(service)}>{service.isActive ? "Deactivate" : "Activate"}</button>
+                      <button type="button" className="operations-danger" onClick={() => deleteService(service)} style={{ minHeight: 34, padding: "6px 10px" }}>Delete</button>
+                    </div>
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -10,6 +10,8 @@ const providerDocumentSchema = new mongoose.Schema(
     },
     fileUrl: { type: String, required: true, trim: true },
     fileName: { type: String, trim: true },
+    mimeType: { type: String, trim: true },
+    sizeBytes: { type: Number, min: 0 },
     reviewStatus: {
       type: String,
       enum: ["PENDING", "APPROVED", "REJECTED"],

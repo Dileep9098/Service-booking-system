@@ -49,7 +49,7 @@
     z-index: 90;
     height: 64px;
     display: grid;
-    grid-template-columns: 42px 1fr auto;
+    grid-template-columns: 42px 1fr auto auto;
     align-items: center;
     gap: 8px;
     padding: 0 16px;
@@ -116,6 +116,28 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+
+  .mobile-language-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-language-control .language-selector {
+    margin: 0;
+  }
+
+  .mobile-language-control .language-toggle {
+    grid-template-columns: repeat(2, 34px);
+  }
+
+  .mobile-language-control .language-toggle button {
+    width: 34px;
+    height: 28px;
+    line-height: 28px;
+    font-size: 11px;
+  }
+
 
   .drawer-overlay {
     position: fixed;
@@ -925,8 +947,9 @@
   }
 
   .mobile-header {
-    grid-template-columns: 40px 1fr auto;
+    grid-template-columns: 40px 1fr auto auto;
     padding-inline: 12px;
+    gap: 6px;
   }
 
   .mobile-brand {

@@ -9,6 +9,12 @@ const timeSlotSchema = new mongoose.Schema(
   { _id: false }
 );
 
+timeSlotSchema.pre("validate", function () {
+  if (this.endTime <= this.startTime) {
+    throw new mongoose.Error.ValidationError("End time must be after start time");
+  }
+});
+
 const providerAvailabilitySchema = new mongoose.Schema(
   {
     provider: { type: mongoose.Schema.Types.ObjectId, ref: "ProviderProfile", required: true, unique: true, index: true },

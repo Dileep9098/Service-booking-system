@@ -36,7 +36,7 @@ const upload = multer({
 const router = express.Router();
 
 // Routes
-router.post("/create-category",auth,upload.single("file"),checkPermission("categories.create"), createCategory);
+router.post("/create-category", auth, upload.single("file"), checkPermission("categories.create"), createCategory);
 router.get("/get-all-categories",auth,checkPermission("categories.view"), getAllCategories);
 router.get("/get-all-main-categories", getAllMainCategories);
 router.put("/update-category/:id", auth,upload.single("file"),checkPermission("categories.update"),updateCategory);

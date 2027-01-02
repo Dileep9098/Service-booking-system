@@ -149,6 +149,7 @@
 
 
 import Permissions from "../models/permissionModel.js";
+import { isSuperAdmin as isSuperAdminRole } from "../utils/roles.js";
 
 // import Permissions from "../models/permissionModel.js";
 // import RolePermissionModel from "../models/RolePermissionModel.js";
@@ -219,8 +220,7 @@ import Permissions from "../models/permissionModel.js";
 
 export const getSidebar = async (req, res) => {
   try {
-    const roleName = String(req.user.role?.name || "").trim().toLowerCase();
-    const isSuperAdmin = roleName === "super admin" || roleName === "superadmin";
+    const isSuperAdmin = req.isSuperAdmin || isSuperAdminRole(req.user.role);
     const allowedKeys = new Set(
       Array.isArray(req.permissions) ? req.permissions.map(String) : []
     );

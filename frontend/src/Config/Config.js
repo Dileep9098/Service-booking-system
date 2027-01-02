@@ -19,11 +19,19 @@ const Config = {
         LOGIN_USER: "/api/v1/login/",
         VERIFY_OTP: "/api/v1/otp-verified/",
         GET_ALL_BOOKINGS: "/api/v1/bookings",
+        CREATE_PUBLIC_BOOKING: "/api/v1/public-bookings",
+        TRACK_PUBLIC_BOOKING: "/api/v1/public-bookings/track",
         GET_SERVICES: "/api/v1/services",
         CREATE_SERVICE: "/api/v1/services",
         GET_SERVICE_CATEGORIES: "/api/v1/categories",
         GET_PROVIDERS: "/api/v1/providers",
+        CREATE_PROVIDER: "/api/v1/providers/admin",
+        REGISTER_PROVIDER: "/api/v1/providers/register",
+        PROVIDER_PROFILE: "/api/v1/providers/profile",
+        PROVIDER_AVAILABILITY: "/api/v1/providers/availability",
+        PROVIDER_DOCUMENTS: "/api/v1/providers/documents",
         UPDATE_PROVIDER_STATUS: "/api/v1/providers",
+        UPDATE_SERVICE_STATUS: "/api/v1/services",
         GET_ALL_USER: "/api/v1/get-all-user/",
         UPDATE_USER: "/api/v1/update-user",
         DELETE_USER: "/api/v1/delete-user",
@@ -162,7 +170,7 @@ const Config = {
 
 
         // Category Routes
-        CREATE_CATEGORY: "/api/v1/create-category",
+        CREATE_CATEGORY: "/api/v1/categories",
         GET_ALL_CATEGORIES: "/api/v1/get-all-categories",
         GET_ALL_MAIN_CATEGORIES: "/api/v1/get-all-main-categories",
         GET_SINGLE_CATEGORY: "/api/v1/get-single-category",

@@ -99,7 +99,7 @@ export default function SignUp() {
   </section>
   <section className="admin-auth-content">
     <h2>Create admin account</h2>
-    <p>Set up your LocalNest administrator profile.</p>
+    <p>Set up your Damoh Home Services administrator profile.</p>
     <form data-admin-auth-form="signup" onSubmit={userId ? handleVerifyOtp : handleSignup}>
       <div
         className="admin-auth-error"

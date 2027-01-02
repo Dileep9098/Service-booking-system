@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 const RoleSchema = new mongoose.Schema({
   name: { type: String, required: true,},
+  isAdmin: { type: Boolean, default: false },
   isActive: { type: Boolean, default: true },
   // permissions: [{ type: String }] ,
   // restaurant: {

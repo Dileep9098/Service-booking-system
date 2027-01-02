@@ -3,13 +3,29 @@ import { Link } from 'react-router-dom'
 import LocationModal from './LocationModal'
 import {
     MapPin,
-   
     Home,
-    ChevronDown
+    ChevronDown,
+    Menu,
+    X,
+    CalendarDays,
+    Wrench,
+    UserRound,
+    Headphones,
+    Search,
+    BriefcaseBusiness
 } from "lucide-react";
+import LanguageSelector from "../LanguageSelector";
+import { useTranslation } from "react-i18next";
 export default function TopNav() {
+    const { t } = useTranslation()
 
     const [city, setCity] = useState("Select Location")
+    const [drawerOpen, setDrawerOpen] = useState(false)
+
+    useEffect(() => {
+        document.body.classList.toggle("drawer-open", drawerOpen)
+        return () => document.body.classList.remove("drawer-open")
+    }, [drawerOpen])
 
     useEffect(() => {
 
@@ -62,13 +78,13 @@ export default function TopNav() {
             <header className="desktop-header">
                 <div className="container header-inner">
 
-                    <a className="brand" href="#" aria-label="LocalNest home">
+                    <a className="brand" href="/" aria-label="Karigars Home Services">
                         <span className="brand-mark">
                             <Home  size={24} />
 
                         </span>
                         <span>
-                            Local<span>Nest</span>
+                            Kari<span>gers</span>
                         </span>
                     </a>
 
@@ -80,7 +96,7 @@ export default function TopNav() {
                         <MapPin  size={24} />
 
                         <span>
-                            <small>Your location</small>
+                            <small>{t("location.yourLocation")}</small>
                             <strong id="desktopLocation">{city}</strong>
                         </span>
 
@@ -93,7 +109,7 @@ export default function TopNav() {
                         <input
                             type="search"
                             aria-label="Search services"
-                            placeholder="Search for a service"
+                            placeholder={t("nav.searchService")}
                             data-search-input=""
                         />
 
@@ -101,17 +117,19 @@ export default function TopNav() {
                     </form>
 
                     <nav className="desktop-nav" aria-label="Primary navigation">
-                        <a href="pages/services.html">Services</a>
-                        <a href="#how-it-works">How it works</a>
-                        <a href="#testimonials">Reviews</a>
+                        <LanguageSelector compact />
+                        <a href="pages/services.html">{t("nav.services")}</a>
+                        <a href="#how-it-works">{t("nav.howItWorks")}</a>
+                        <a href="#testimonials">{t("nav.reviews")}</a>
+                        <Link to="/provider/register">{t("nav.provider")}</Link>
 
-                        <a
+                        <Link
                             className="icon-button"
-                            href="pages/my-bookings.html"
-                            aria-label="View bookings"
+                            to="/track-booking"
+                            aria-label="Track booking"
                         >
-                            <i data-lucide="calendar-days" />
-                        </a>
+                            <CalendarDays size={19} />
+                        </Link>
 
                         <Link
                             className="profile-button"
@@ -132,18 +150,23 @@ export default function TopNav() {
                     type="button"
                     id="menuButton"
                     aria-label="Open navigation"
+                    onClick={() => setDrawerOpen(true)}
                 >
-                    <i data-lucide="menu" />
+                    <Menu size={21} />
                 </button>
 
-                <a className="brand mobile-brand" href="#">
+                <a className="brand mobile-brand" href="/">
                     <span className="brand-mark">
                         <i data-lucide="home" />
                     </span>
                     <span>
-                        Local<span>Nest</span>
+                        Kari <span>gars</span>
                     </span>
                 </a>
+
+                <div className="mobile-language-control">
+                    <LanguageSelector compact />
+                </div>
 
                 <button
                     className="mobile-location"
@@ -151,23 +174,49 @@ export default function TopNav() {
                     onClick={handleLocationClick}
                     aria-label="Change location"
                 >
-                    <i data-lucide="map-pin" />
+                    <MapPin size={14} />
                     <span id="mobileLocation">{city}</span>
-                    <i data-lucide="chevron-down" />
+                    <ChevronDown size={14} />
                 </button>
 
             </header>
 
             {/* Existing mobile drawer */}
-            <div className="drawer-overlay" id="drawerOverlay" aria-hidden="true" />
+            <div
+                className={`drawer-overlay${drawerOpen ? " open" : ""}`}
+                id="drawerOverlay"
+                aria-hidden={!drawerOpen}
+                onClick={() => setDrawerOpen(false)}
+            />
 
             <aside
-                className="mobile-drawer"
+                className={`mobile-drawer${drawerOpen ? " open" : ""}`}
                 id="mobileDrawer"
                 aria-label="Mobile navigation"
-                aria-hidden="true"
+                aria-hidden={!drawerOpen}
             >
-                {/* Keep your existing drawer content here */}
+                <div className="drawer-top">
+                    <Link className="brand" to="/" onClick={() => setDrawerOpen(false)}>
+                        <span className="brand-mark"><Home size={18} /></span>
+                        <span>Kari<span>gars</span></span>
+                    </Link>
+                    <button type="button" onClick={() => setDrawerOpen(false)} aria-label="Close navigation"><X size={20} /></button>
+                </div>
+                <Link className="drawer-profile" to="/login" onClick={() => setDrawerOpen(false)}>
+                    <span><UserRound size={21} /></span>
+                    <div><strong>{t("nav.loginAccount")}</strong><small>{t("auth.signInText")}</small></div>
+                </Link>
+                <nav className="drawer-nav">
+                    <Link to="/" onClick={() => setDrawerOpen(false)}><Home size={19} /> {t("nav.home")}</Link>
+                    <a href="/#categories" onClick={() => setDrawerOpen(false)}><Wrench size={19} /> {t("nav.services")}</a>
+                    <a href="/#how-it-works" onClick={() => setDrawerOpen(false)}><Search size={19} /> {t("nav.howItWorks")}</a>
+                    <Link to="/track-booking" onClick={() => setDrawerOpen(false)}><CalendarDays size={19} /> {t("nav.track")}</Link>
+                    <Link to="/provider/register" onClick={() => setDrawerOpen(false)}><BriefcaseBusiness size={19} /> {t("nav.provider")}</Link>
+                </nav>
+                <a className="drawer-help" href="tel:+919876543210">
+                    <Headphones size={21} />
+                    <div><small>{t("nav.needAssistance")}</small><strong>{t("nav.callSupport")}</strong></div>
+                </a>
             </aside>
 
 

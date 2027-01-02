@@ -11,16 +11,16 @@ const router = express.Router();
 
 // Routes
 
-router.post("/create-role", createRole);
+router.post("/create-role", auth, checkPermission("role.create"), createRole);
 router.get("/get-all-roles", auth, getRoles);
 router.put("/update-role/:id", auth, checkPermission("role.update"), updateRole);
 router.delete("/delete-role/:id", auth, checkPermission("role.delete"), deleteRole);
 
-router.post("/role-assign", assignPermissionToRole);
+router.post("/role-assign", auth, checkPermission("role.assign"), assignPermissionToRole);
 router.get("/get-all-role-assign",auth, getAllRolePermissions);
 router.get("/get-single-role-permission-assign",auth,getSingleRoleAssignPermission);
 
-router.delete("/delete-role-permission/:id", removePermissionFromRole);
+router.delete("/delete-role-permission/:id", auth, checkPermission("role.assign"), removePermissionFromRole);
 router.get("/get-user-role/:roleId", getPermissionsByRole);
-router.put("/update-role-permission/:id", updateRolePermission);
+router.put("/update-role-permission/:id", auth, checkPermission("role.assign"), updateRolePermission);
 export default router;  

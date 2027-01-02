@@ -13,6 +13,7 @@ import {
     ShieldCheck,
     Building2Icon
 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 const API_URL = import.meta.env.VITE_SERVER;
 
 const popularCities = [
@@ -24,6 +25,7 @@ const popularCities = [
 ];
 
 const LocationModal = () => {
+    const { t } = useTranslation();
     const modalRef = useRef(null);
 
     const [city, setCity] = useState("");
@@ -69,12 +71,12 @@ const LocationModal = () => {
     e.preventDefault();
 
     if (!city.trim()) {
-        setError("Please enter your city.");
+        setError(t("location.enterCityError"));
         return;
     }
 
     if (!address.trim()) {
-        setError("Please enter your full address.");
+        setError(t("location.enterAddressError"));
         return;
     }
 
@@ -165,19 +167,18 @@ const LocationModal = () => {
 
                             <div>
                                 <span className="modal-kicker">
-                                    YOUR LOCATION
+                                    {t("location.yourLocation")}
                                 </span>
 
                                 <h2
                                     className="modal-title"
                                     id="locationModalLabel"
                                 >
-                                    Where do you need service?
+                                    {t("location.title")}
                                 </h2>
 
                                 <p className="location-subtitle">
-                                    Enter your location to discover services
-                                    available near you.
+                                    {t("location.subtitle")}
                                 </p>
                             </div>
                         </div>
@@ -198,7 +199,7 @@ const LocationModal = () => {
                             {/* CITY */}
                             <div className="location-field">
                                 <label className="form-label">
-                                    City
+                                    {t("location.city")}
                                     <span className="required-star">*</span>
                                 </label>
 
@@ -208,7 +209,7 @@ const LocationModal = () => {
                                     <input
                                         type="text"
                                         className="location-input"
-                                        placeholder="Enter your city"
+                                        placeholder={t("location.enterCity")}
                                         value={city}
                                         maxLength={100}
                                         onChange={(e) => {
@@ -220,7 +221,7 @@ const LocationModal = () => {
 
                                 <div className="popular-cities">
                                     <span className="popular-label">
-                                        Popular:
+                                        {t("location.popular")}
                                     </span>
 
                                     {popularCities.map((item) => (
@@ -246,7 +247,7 @@ const LocationModal = () => {
                             {/* ADDRESS */}
                             <div className="location-field address-field">
                                 <label className="form-label">
-                                    Full Address
+                                    {t("location.fullAddress")}
                                     <span className="required-star">*</span>
                                 </label>
 
@@ -256,7 +257,7 @@ const LocationModal = () => {
                                     <textarea
                                         className="location-input"
                                         rows="3"
-                                        placeholder="House no., street, area, landmark..."
+                                        placeholder={t("location.addressPlaceholder")}
                                         value={address}
                                         maxLength={500}
                                         onChange={(e) => {
@@ -267,8 +268,7 @@ const LocationModal = () => {
                                 </div>
 
                                 <small className="address-hint">
-                                    Add your complete address so we can
-                                    identify your service location.
+                                    {t("location.addressHint")}
                                 </small>
                             </div>
 
@@ -289,11 +289,11 @@ const LocationModal = () => {
                                 {saving ? (
                                     <span key="saving" className="d-inline-flex align-items-center gap-2">
                                         <span className="spinner-border spinner-border-sm"></span>
-                                        <span>Saving Location...</span>
+                                        <span>{t("location.saving")}</span>
                                     </span>
                                 ) : (
                                     <span key="idle" className="d-inline-flex align-items-center gap-2">
-                                        <span>Confirm Location</span>
+                                        <span>{t("location.confirm")}</span>
                                         <ArrowRight size={18} />
                                     </span>
                                 )}
@@ -301,7 +301,7 @@ const LocationModal = () => {
 
                             <p className="location-footer-note">
                                 <ShieldCheck size={16} />
-                                Your location helps us show relevant services.
+                                {t("location.footer")}
                             </p>
 
                         </div>

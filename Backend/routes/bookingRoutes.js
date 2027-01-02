@@ -10,11 +10,19 @@ import {
   getBookingById,
   suggestProviders,
   respondToAssignment,
-  getProviderAssignments
+  getProviderAssignments,
+  createPublicBooking,
+  trackPublicBooking,
+  getBookingCommunication,
+  previewAssignmentCommunication,
+  recordAssignmentResponse,
+  logWhatsAppInitiated
 } from "../controllers/bookingController.js";
 
 const router = express.Router();
 
+router.post("/public-bookings", createPublicBooking);
+router.get("/public-bookings/track", trackPublicBooking);
 router.post("/bookings", auth, createBooking);
 router.get("/bookings/my", auth, getMyBookings);
 router.get("/bookings", auth, checkPermission("bookings.manage"), getAllBookings);
@@ -24,5 +32,9 @@ router.post("/bookings/:id/assign-provider", auth, checkPermission("bookings.man
 router.get("/bookings/:id/provider-suggestions", auth, checkPermission("bookings.manage"), suggestProviders);
 router.patch("/bookings/:id/assignment-response", auth, respondToAssignment);
 router.get("/provider/assignments", auth, getProviderAssignments);
+router.get("/bookings/:id/communication", auth, checkPermission("bookings.manage"), getBookingCommunication);
+router.get("/bookings/:id/assignments/:assignmentId/communication-preview", auth, checkPermission("bookings.manage"), previewAssignmentCommunication);
+router.post("/bookings/:id/assignments/:assignmentId/record-response", auth, checkPermission("bookings.manage"), recordAssignmentResponse);
+router.post("/bookings/:id/assignments/:assignmentId/whatsapp-opened", auth, checkPermission("bookings.manage"), logWhatsAppInitiated);
 
 export default router;

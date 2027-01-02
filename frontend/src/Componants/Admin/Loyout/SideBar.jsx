@@ -13,10 +13,12 @@ import {
   MessageSquareText,
   Settings,
   ShieldCheck,
+  X,
   Users,
   Wrench
 } from 'lucide-react'
 import { fetchSidebar } from '../../../Store/feature/sidebar/sidebarSlice'
+import { useTranslation } from 'react-i18next'
 
 const workspaceMenu = [
   { to: '/admin-dashboard', label: 'Dashboard', icon: LayoutDashboard, end: true },
@@ -99,6 +101,7 @@ function MenuIcon({ icon, fallback: Fallback, size = 18 }) {
 }
 
 export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSidebar }) {
+  const { t } = useTranslation()
   const [permissionMenu, setPermissionMenu] = useState(null)
   const [openModule, setOpenModule] = useState(null)
   const dispatch = useDispatch()
@@ -181,7 +184,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
           onClick={onCloseMobileSidebar}
         >
           <MenuIcon icon={item.iconClass} fallback={Icon} />
-          {item.label}
+          {t(`sidebar.${String(item.module || item.label).toLowerCase().replaceAll(" ", "")}`, { defaultValue: item.label })}
         </NavLink>
       )
     }
@@ -194,7 +197,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
           onClick={() => setOpenModule((current) => current === item.id ? null : item.id)}
           aria-expanded={isModuleOpen}
         >
-          <span><i className={`${item.icon || ''}`} />{item.label}</span>
+          <span><i className={`${item.icon || ''}`} />{t(`sidebar.${String(item.module || item.label).toLowerCase().replaceAll(" ", "")}`, { defaultValue: item.label })}</span>
           <ChevronDown size={16} />
         </button>
         {isModuleOpen && (
@@ -231,7 +234,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
             onClick={() => setOpenModule((current) => current === item.to ? null : item.to)}
             aria-expanded={isOpen}
           >
-            <span><MenuIcon icon={item.iconClass} fallback={Icon} /> {item.label}</span>
+            <span><MenuIcon icon={item.iconClass} fallback={Icon} /> {t(`sidebar.${item.label.toLowerCase().replaceAll(" ", "")}`, { defaultValue: item.label })}</span>
             <ChevronDown size={16} />
           </button>
           {isOpen && (
@@ -243,7 +246,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
                   className={({ isActive }) => (isActive ? 'active' : '')}
                   onClick={onCloseMobileSidebar}
                 >
-                  {submenu.label}
+                  {t(`sidebar.${submenu.label.toLowerCase().replaceAll(" ", "")}`, { defaultValue: submenu.label })}
                 </NavLink>
               ))}
             </div>
@@ -262,7 +265,7 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
         onClick={onCloseMobileSidebar}
       >
         <Icon size={18} />
-        {item.label}
+        {t(`sidebar.${item.label.toLowerCase().replaceAll(" ", "")}`, { defaultValue: item.label })}
       </NavLink>
     )
   })
@@ -286,17 +289,25 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
       className={`admin-sidebar${isMobileSidebarOpen ? ' open' : ''}`}
       id="adminSidebar"
     >
+      <button
+        type="button"
+        className="admin-sidebar-close"
+        onClick={onCloseMobileSidebar}
+        aria-label={t("sidebar.closeNavigation")}
+      >
+        <X size={20} />
+      </button>
       <NavLink className="admin-brand" to="/admin-dashboard">
         <span className="admin-brand-mark"><Home size={20} /></span>
-        <span>Local<span>Nest</span></span>
+        <span>Damoh <span>Home Services</span></span>
       </NavLink>
 
-      <span className="admin-nav-label">Workspace</span>
+      <span className="admin-nav-label">{t("sidebar.workspace")}</span>
       <nav className="admin-nav">
         {dynamicMenu ? renderPermissionMenu(dynamicMenu) : renderStaticMenu(workspaceMenu)}
       </nav>
 
-      <span className="admin-nav-label" style={{ marginTop: 22 }}>Management</span>
+      <span className="admin-nav-label" style={{ marginTop: 22 }}>{t("sidebar.management")}</span>
       <nav className="admin-nav">
         {dynamicMenu
           ? null
@@ -305,9 +316,9 @@ export default function SideBar({ isMobileSidebarOpen = false, onCloseMobileSide
 
       <div className="admin-sidebar-bottom">
         <div className="admin-help-card">
-          <span>Need help?</span>
-          <strong>Admin support is available</strong>
-          <a href="tel:+919876543210"><Headphones size={16} /> Contact support</a>
+          <span>{t("sidebar.needHelp")}</span>
+          <strong>{t("sidebar.supportAvailable")}</strong>
+          <a href="tel:+919876543210"><Headphones size={16} /> {t("sidebar.contactSupport")}</a>
         </div>
       </div>
     </aside>
